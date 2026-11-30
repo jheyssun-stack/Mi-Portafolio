@@ -39,7 +39,7 @@
         .lesson-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
         .lesson-card{display:block;overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:13px;background:#111116;color:#fff;text-decoration:none;transition:transform .18s,border-color .18s}
         .lesson-card:hover{transform:translateY(-3px);border-color:#c8a96a}
-        .lesson-card img{display:block;width:100%;height:300px;object-fit:cover;object-position:top;background:#101016}
+        .lesson-card img{display:block;width:100%;height:460px;object-fit:contain;object-position:top;background:linear-gradient(145deg,#0d0c12,#201c29);padding:8px}
         .lesson-card span{display:block;padding:12px}
         .lesson-card b,.lesson-card small{display:block}
         .lesson-card b{font-size:14px;line-height:1.4}
@@ -47,7 +47,7 @@
         .local-note{display:block;margin-top:10px;color:#8492aa;font-size:13px}
         .taller-project{margin:20px 0;padding:24px 26px;border:1px solid rgba(105,232,239,.32);border-radius:18px;background:linear-gradient(120deg,rgba(13,54,63,.72),rgba(27,25,38,.86));display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px}.taller-project small{color:#c8a96a;font-size:11px;letter-spacing:.12em;font-weight:800}.taller-project h3{margin:7px 0;color:#fff;font-size:23px}.taller-project p{max-width:700px;margin:0;color:#bccbd5;line-height:1.6}.taller-project .week-actions{margin:0;justify-content:flex-end}.taller-project .week-actions a{background:linear-gradient(100deg,#0b7f87,#9b8044)}@media(max-width:760px){.taller-project{grid-template-columns:1fr}.taller-project .week-actions{justify-content:flex-start}}
         @media(max-width:900px){.lesson-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-        @media(max-width:700px){.taller-list{padding-left:18px;padding-right:18px}.taller>summary{padding:22px}.taller-body{padding:0 14px 18px}.week-content{padding-left:18px}.week-number{min-width:68px}.lesson-grid{grid-template-columns:1fr}.lesson-card img{height:280px}}
+        @media(max-width:700px){.taller-list{padding-left:18px;padding-right:18px}.taller>summary{padding:22px}.taller-body{padding:0 14px 18px}.week-content{padding-left:18px}.week-number{min-width:68px}.lesson-grid{grid-template-columns:1fr}.lesson-card img{height:min(480px,125vw)}}
     </style>
 </head>
 <body class="works-page apps-course-page">
