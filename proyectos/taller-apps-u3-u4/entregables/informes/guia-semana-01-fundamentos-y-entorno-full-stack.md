@@ -1,51 +1,49 @@
-# Semana 01 · Fundamentos y entorno Full-Stack
+# Semana 09 · Módulo 1: Fundamentos y configuración del entorno
 
 **Autor:** Jheyssun Breydi Vargas Taipe  
 **Curso:** Taller VII: Desarrollo de Aplicaciones  
-**Tipo:** Informe de estudio y guía para la práctica
+**Tipo:** Informe de estudio y manual práctico
 
 ## Propósito
-Organizar los conceptos de la guía semanal y relacionarlos con una ruta de desarrollo Full-Stack. Este documento es material de estudio; no afirma haber realizado instalaciones o pruebas no documentadas.
 
-## Contenidos
+Explicar los 6 temas del Módulo 1 y relacionarlos con una plataforma educativa Full-Stack. Esta guía presenta procedimientos y criterios: registra como realizadas solamente las prácticas que ejecutes y compruebes.
 
-### 1. Full-Stack integra interfaz, lógica de servidor y persistencia.
+## Desarrollo de las actividades
 
-Full-Stack integra interfaz, lógica de servidor y persistencia. La decisión práctica debe considerar requisitos, validación, mantenibilidad y seguridad desde el inicio.
-### 2. Cliente-servidor: el cliente presenta; el servidor valida y procesa.
+### 1. Full-Stack y arquitectura cliente-servidor
 
-Cliente-servidor: el cliente presenta; el servidor valida y procesa. La decisión práctica debe considerar requisitos, validación, mantenibilidad y seguridad desde el inicio.
-### 3. JDK instala herramientas para compilar y ejecutar Java.
+Full-Stack integra interfaz, lógica del servidor y datos. El navegador envía HTTP; la API valida y aplica reglas; MySQL persiste; React presenta la respuesta JSON. Separa responsabilidades y no confíes en valores enviados por el cliente.
 
-JDK instala herramientas para compilar y ejecutar Java. La decisión práctica debe considerar requisitos, validación, mantenibilidad y seguridad desde el inicio.
-### 4. NetBeans facilita editar y depurar proyectos Java.
+### 2. Instalación y configuración del JDK
 
-NetBeans facilita editar y depurar proyectos Java. La decisión práctica debe considerar requisitos, validación, mantenibilidad y seguridad desde el inicio.
-### 5. Maven organiza dependencias y ciclos de compilación.
+Instala el JDK requerido por el curso. Define JAVA_HOME con su ruta y agrega %JAVA_HOME%\bin al Path. Abre una terminal nueva y verifica java -version y javac -version; deben corresponder a la misma instalación.
 
-Maven organiza dependencias y ciclos de compilación. La decisión práctica debe considerar requisitos, validación, mantenibilidad y seguridad desde el inicio.
-### 6. MySQL Workbench modela y consulta bases MySQL.
+### 3. Apache NetBeans
 
-MySQL Workbench modela y consulta bases MySQL. La decisión práctica debe considerar requisitos, validación, mantenibilidad y seguridad desde el inicio.
-### 7. Node.js/npm ejecutan herramientas; React crea interfaces.
+Instala NetBeans y registra el JDK en Tools > Java Platforms. Crea un proyecto de prueba, identifica paquetes, bibliotecas y clase principal, ejecútalo y prueba un breakpoint. Si Java no aparece, revisa la ruta configurada.
 
-Node.js/npm ejecutan herramientas; React crea interfaces. La decisión práctica debe considerar requisitos, validación, mantenibilidad y seguridad desde el inicio.
+### 4. Apache Maven
 
-## Aplicación práctica
-Antes de avanzar, dibuja el flujo de información, identifica las entradas y salidas, y verifica las operaciones con datos de prueba. Documenta comandos, versiones y capturas cuando realices la práctica en tu computadora.
+Maven usa pom.xml para identificar el proyecto y administrar dependencias. Verifica mvn -version; entiende groupId, artifactId, versión y propiedades. El ciclo validate, compile, test, package construye el proyecto; declara bibliotecas en pom.xml.
 
-## Lista de comprobación
-- [ ] Reconozco cada componente y su responsabilidad.
-- [ ] Puedo explicar el flujo de datos con mis palabras.
-- [ ] Registré comandos, configuración y errores observados.
-- [ ] Protegí credenciales y usé datos ficticios.
+### 5. MySQL y MySQL Workbench
 
-## Desarrollo ampliado
+MySQL es el servidor de datos y Workbench su cliente visual. Inicia el servicio, crea una conexión local, prueba SELECT VERSION() y registra el host y puerto. Usa usuario de permisos limitados; jamás publiques contraseñas.
 
-El flujo Full-Stack es navegador React → petición HTTPS/JSON → API de Spring Boot → MySQL. El servidor valida y ejecuta reglas, y responde con código HTTP y JSON. JDK provee compilador y runtime (verifica `java -version`); NetBeans es el entorno de edición; Maven resuelve bibliotecas; Workbench administra MySQL; Node/npm ejecutan herramientas de frontend. Comprueba cada instalación por separado y registra versiones reales de tu equipo, sin copiar versiones supuestas.
-## Infografía
-Consulta `../infografias/guia-semana-01-infografia.svg`.
+### 6. Node.js, npm y React
 
-## Referencias técnicas
-- Documentación oficial de Java, Apache, MySQL, React, Spring, Docker o GitHub según los temas de la semana.
-- Guía de Actividades adjunta por el estudiante.
+Node.js ejecuta herramientas de frontend y npm administra paquetes y scripts. Verifica node -v y npm -v; crea un proyecto React con Vite, ejecuta npm install y npm run dev. No subas node_modules ni secretos al repositorio.
+
+## Evidencia y revisión
+
+Prepara una infografía propia y evidencia de la práctica del Módulo 1. Usa `../infografias/guia-semana-01-infografia.svg` como resumen visual. Documenta resultados reales, no supuestos.
+
+- [ ] Puedo explicar cada tema con mis palabras.
+- [ ] Usé datos ficticios y protegí credenciales.
+- [ ] Revisé errores y anoté resultados observados.
+- [ ] La evidencia corresponde a las actividades solicitadas.
+
+## Fuentes
+
+- Guía de Actividades de Taller VII proporcionada para el portafolio.
+- Documentación oficial de las herramientas mencionadas.

@@ -1,45 +1,33 @@
-# Semana 06 · Integración Full-Stack
+# Semana 14 · Módulo 6: Integración Full-Stack
 
 **Autor:** Jheyssun Breydi Vargas Taipe  
 **Curso:** Taller VII: Desarrollo de Aplicaciones  
-**Tipo:** Informe de estudio y guía para la práctica
+**Tipo:** Informe de estudio y manual práctico
 
 ## Propósito
-Organizar los conceptos de la guía semanal y relacionarlos con una ruta de desarrollo Full-Stack. Este documento es material de estudio; no afirma haber realizado instalaciones o pruebas no documentadas.
 
-## Contenidos
+Explicar los 2 temas del Módulo 6 y relacionarlos con una plataforma educativa Full-Stack. Esta guía presenta procedimientos y criterios: registra como realizadas solamente las prácticas que ejecutes y compruebes.
 
-### 1. React consume endpoints del backend por HTTP.
+## Desarrollo de las actividades
 
-React consume endpoints del backend por HTTP. La decisión práctica debe considerar requisitos, validación, mantenibilidad y seguridad desde el inicio.
-### 2. Fetch/Axios envían JSON y leen respuestas.
+### 1. Conectar React con Spring mediante Fetch o Axios
 
-Fetch/Axios envían JSON y leen respuestas. La decisión práctica debe considerar requisitos, validación, mantenibilidad y seguridad desde el inicio.
-### 3. El CRUD completo incluye listar, crear, editar y borrar.
+Define una URL base por entorno; envía JSON y revisa response.ok, códigos HTTP y errores de red. Configura CORS para el origen preciso del frontend; evita permitir cualquier origen en producción.
 
-El CRUD completo incluye listar, crear, editar y borrar. La decisión práctica debe considerar requisitos, validación, mantenibilidad y seguridad desde el inicio.
-### 4. Mostrar estados de carga y error mejora claridad.
+### 2. CRUD completo desde React
 
-Mostrar estados de carga y error mejora claridad. La decisión práctica debe considerar requisitos, validación, mantenibilidad y seguridad desde el inicio.
-### 5. Backend vuelve a validar; la interfaz no es frontera de seguridad.
+Crea listado, formulario de alta/edición y eliminación confirmada. Tras guardar, actualiza o vuelve a consultar los datos. Muestra carga, errores y evita envíos repetidos. Alinea rutas y verbos con el contrato REST.
 
-Backend vuelve a validar; la interfaz no es frontera de seguridad. La decisión práctica debe considerar requisitos, validación, mantenibilidad y seguridad desde el inicio.
+## Evidencia y revisión
 
-## Aplicación práctica
-Antes de avanzar, dibuja el flujo de información, identifica las entradas y salidas, y verifica las operaciones con datos de prueba. Documenta comandos, versiones y capturas cuando realices la práctica en tu computadora.
+Prepara una infografía propia y evidencia de la práctica del Módulo 6. Usa `../infografias/guia-semana-06-infografia.svg` como resumen visual. Documenta resultados reales, no supuestos.
 
-## Lista de comprobación
-- [ ] Reconozco cada componente y su responsabilidad.
-- [ ] Puedo explicar el flujo de datos con mis palabras.
-- [ ] Registré comandos, configuración y errores observados.
-- [ ] Protegí credenciales y usé datos ficticios.
+- [ ] Puedo explicar cada tema con mis palabras.
+- [ ] Usé datos ficticios y protegí credenciales.
+- [ ] Revisé errores y anoté resultados observados.
+- [ ] La evidencia corresponde a las actividades solicitadas.
 
-## Desarrollo ampliado
+## Fuentes
 
-React llama al backend con `fetch`, define `Content-Type: application/json`, envía el método y el cuerpo, verifica `response.ok` y luego interpreta JSON. La vista distingue carga, éxito, lista vacía y error. Para CRUD, usa `GET` para listar/leer, `POST` para crear, `PUT` o `PATCH` para actualizar y `DELETE` para borrar. CORS se configura en el backend para permitir el origen de la aplicación; nunca se debe omitir la validación del lado servidor.
-## Infografía
-Consulta `../infografias/guia-semana-06-infografia.svg`.
-
-## Referencias técnicas
-- Documentación oficial de Java, Apache, MySQL, React, Spring, Docker o GitHub según los temas de la semana.
-- Guía de Actividades adjunta por el estudiante.
+- Guía de Actividades de Taller VII proporcionada para el portafolio.
+- Documentación oficial de las herramientas mencionadas.

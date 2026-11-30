@@ -1,45 +1,45 @@
-# Semana 03 · Java y Maven
+# Semana 11 · Módulo 3: Fundamentos de Java y Maven
 
 **Autor:** Jheyssun Breydi Vargas Taipe  
 **Curso:** Taller VII: Desarrollo de Aplicaciones  
-**Tipo:** Informe de estudio y guía para la práctica
+**Tipo:** Informe de estudio y manual práctico
 
 ## Propósito
-Organizar los conceptos de la guía semanal y relacionarlos con una ruta de desarrollo Full-Stack. Este documento es material de estudio; no afirma haber realizado instalaciones o pruebas no documentadas.
 
-## Contenidos
+Explicar los 5 temas del Módulo 3 y relacionarlos con una plataforma educativa Full-Stack. Esta guía presenta procedimientos y criterios: registra como realizadas solamente las prácticas que ejecutes y compruebes.
 
-### 1. Tipos, variables, condiciones, ciclos y métodos forman la base.
+## Desarrollo de las actividades
 
-Tipos, variables, condiciones, ciclos y métodos forman la base. La decisión práctica debe considerar requisitos, validación, mantenibilidad y seguridad desde el inicio.
-### 2. Clase define estado y comportamiento; objeto es su instancia.
+### 1. Fundamentos de Java
 
-Clase define estado y comportamiento; objeto es su instancia. La decisión práctica debe considerar requisitos, validación, mantenibilidad y seguridad desde el inicio.
-### 3. Encapsulamiento protege estado; herencia reutiliza; polimorfismo especializa.
+Java se compila a bytecode ejecutado por la JVM. main es la entrada; tipos describen datos; if/for/while controlan el flujo. Usa nombres claros y prueba entradas normales, límites y valores inválidos.
 
-Encapsulamiento protege estado; herencia reutiliza; polimorfismo especializa. La decisión práctica debe considerar requisitos, validación, mantenibilidad y seguridad desde el inicio.
-### 4. List, Map y Set guardan colecciones; excepciones modelan fallos.
+### 2. Clases, objetos, atributos y métodos
 
-List, Map y Set guardan colecciones; excepciones modelan fallos. La decisión práctica debe considerar requisitos, validación, mantenibilidad y seguridad desde el inicio.
-### 5. Maven separa código, dependencias, pruebas y artefacto.
+Una clase define estado y comportamiento; un objeto es una instancia. Atributos guardan información y métodos implementan operaciones. Por ejemplo, Curso puede tener id, nombre, capacidad y un método que valide cupos.
 
-Maven separa código, dependencias, pruebas y artefacto. La decisión práctica debe considerar requisitos, validación, mantenibilidad y seguridad desde el inicio.
+### 3. Encapsulamiento, herencia y polimorfismo
 
-## Aplicación práctica
-Antes de avanzar, dibuja el flujo de información, identifica las entradas y salidas, y verifica las operaciones con datos de prueba. Documenta comandos, versiones y capturas cuando realices la práctica en tu computadora.
+Encapsula atributos y controla cambios mediante operaciones. Herencia expresa una relación “es-un”; no se usa solo para compartir código. Polimorfismo permite distintas implementaciones de una interfaz. Prefiere composición si no hay especialización real.
 
-## Lista de comprobación
-- [ ] Reconozco cada componente y su responsabilidad.
-- [ ] Puedo explicar el flujo de datos con mis palabras.
-- [ ] Registré comandos, configuración y errores observados.
-- [ ] Protegí credenciales y usé datos ficticios.
+### 4. Colecciones, excepciones y POO
 
-## Desarrollo ampliado
+List conserva orden; Set evita duplicados; Map asocia claves y valores. Valida reglas previsibles y usa excepciones para fallos excepcionales. Cierra recursos con try-with-resources y evita capturar Exception sin una respuesta útil.
 
-Java compila el código fuente a bytecode ejecutable por la JVM. Una clase encapsula campos y métodos; constructor inicializa el objeto. Mantén campos privados y valida cambios con métodos. La herencia expresa una especialización; las interfaces permiten distintos comportamientos sin acoplar la clase concreta. Usa `List` para secuencias y `Map` para búsquedas por clave; captura excepciones concretas y no ocultes el error. En Maven, `pom.xml` declara dependencias; `mvn test` ejecuta pruebas y `mvn package` crea el artefacto.
-## Infografía
-Consulta `../infografias/guia-semana-03-infografia.svg`.
+### 5. Proyectos Java con Maven
 
-## Referencias técnicas
-- Documentación oficial de Java, Apache, MySQL, React, Spring, Docker o GitHub según los temas de la semana.
-- Guía de Actividades adjunta por el estudiante.
+Usa src/main/java y src/test/java; declara dependencias en pom.xml. Ejecuta mvn test y mvn package; revisa el artefacto en target. Fija una versión compatible de Java y evita subir archivos compilados temporales.
+
+## Evidencia y revisión
+
+Prepara una infografía propia y evidencia de la práctica del Módulo 3. Usa `../infografias/guia-semana-03-infografia.svg` como resumen visual. Documenta resultados reales, no supuestos.
+
+- [ ] Puedo explicar cada tema con mis palabras.
+- [ ] Usé datos ficticios y protegí credenciales.
+- [ ] Revisé errores y anoté resultados observados.
+- [ ] La evidencia corresponde a las actividades solicitadas.
+
+## Fuentes
+
+- Guía de Actividades de Taller VII proporcionada para el portafolio.
+- Documentación oficial de las herramientas mencionadas.

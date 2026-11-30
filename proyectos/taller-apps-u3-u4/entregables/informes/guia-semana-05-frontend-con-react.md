@@ -1,45 +1,41 @@
-# Semana 05 · Frontend con React
+# Semana 13 · Módulo 5: Desarrollo del Frontend con React
 
 **Autor:** Jheyssun Breydi Vargas Taipe  
 **Curso:** Taller VII: Desarrollo de Aplicaciones  
-**Tipo:** Informe de estudio y guía para la práctica
+**Tipo:** Informe de estudio y manual práctico
 
 ## Propósito
-Organizar los conceptos de la guía semanal y relacionarlos con una ruta de desarrollo Full-Stack. Este documento es material de estudio; no afirma haber realizado instalaciones o pruebas no documentadas.
 
-## Contenidos
+Explicar los 4 temas del Módulo 5 y relacionarlos con una plataforma educativa Full-Stack. Esta guía presenta procedimientos y criterios: registra como realizadas solamente las prácticas que ejecutes y compruebes.
 
-### 1. Componentes pequeños componen pantallas.
+## Desarrollo de las actividades
 
-Componentes pequeños componen pantallas. La decisión práctica debe considerar requisitos, validación, mantenibilidad y seguridad desde el inicio.
-### 2. JSX describe la vista; props comunican; state guarda datos locales.
+### 1. React y creación del proyecto
 
-JSX describe la vista; props comunican; state guarda datos locales. La decisión práctica debe considerar requisitos, validación, mantenibilidad y seguridad desde el inicio.
-### 3. Formularios controlados validan entradas antes de enviar.
+React construye interfaces mediante componentes. Crea el proyecto con Vite, inicia npm run dev y distingue el servidor de desarrollo del build final. Mantén componentes enfocados y estructura legible.
 
-Formularios controlados validan entradas antes de enviar. La decisión práctica debe considerar requisitos, validación, mantenibilidad y seguridad desde el inicio.
-### 4. Eventos conectan acciones con lógica.
+### 2. Componentes, JSX, props y estado
 
-Eventos conectan acciones con lógica. La decisión práctica debe considerar requisitos, validación, mantenibilidad y seguridad desde el inicio.
-### 5. React Router organiza rutas sin recargar toda la página.
+JSX describe vistas; props pasan datos; state conserva valores cambiantes y actualiza el render. Usa claves estables en listas y no modifiques el estado directamente: usa su setter con una nueva copia.
 
-React Router organiza rutas sin recargar toda la página. La decisión práctica debe considerar requisitos, validación, mantenibilidad y seguridad desde el inicio.
+### 3. Formularios, eventos y validación
 
-## Aplicación práctica
-Antes de avanzar, dibuja el flujo de información, identifica las entradas y salidas, y verifica las operaciones con datos de prueba. Documenta comandos, versiones y capturas cuando realices la práctica en tu computadora.
+Controla inputs, maneja onSubmit, previene recargas y muestra errores junto al campo. Asocia label e input para accesibilidad. El servidor también valida, porque la verificación del navegador puede omitirse.
 
-## Lista de comprobación
-- [ ] Reconozco cada componente y su responsabilidad.
-- [ ] Puedo explicar el flujo de datos con mis palabras.
-- [ ] Registré comandos, configuración y errores observados.
-- [ ] Protegí credenciales y usé datos ficticios.
+### 4. React Router e interfaces
 
-## Desarrollo ampliado
+Define páginas y navegación con React Router. Incluye vistas de carga, error y vacío, diseño adaptable y foco visible. Proteger una ruta en React mejora la experiencia; el permiso real se comprueba en el backend.
 
-Un componente React representa una parte visual con entradas explícitas. Props fluyen desde el padre; `useState` mantiene estado interactivo; eventos actualizan ese estado. En formularios controlados, el valor de cada campo coincide con el estado y la validación muestra mensajes junto al campo. `react-router` relaciona URL con vistas. No guardes secretos de servidor en código React: el navegador puede inspeccionarlo.
-## Infografía
-Consulta `../infografias/guia-semana-05-infografia.svg`.
+## Evidencia y revisión
 
-## Referencias técnicas
-- Documentación oficial de Java, Apache, MySQL, React, Spring, Docker o GitHub según los temas de la semana.
-- Guía de Actividades adjunta por el estudiante.
+Prepara una infografía propia y evidencia de la práctica del Módulo 5. Usa `../infografias/guia-semana-05-infografia.svg` como resumen visual. Documenta resultados reales, no supuestos.
+
+- [ ] Puedo explicar cada tema con mis palabras.
+- [ ] Usé datos ficticios y protegí credenciales.
+- [ ] Revisé errores y anoté resultados observados.
+- [ ] La evidencia corresponde a las actividades solicitadas.
+
+## Fuentes
+
+- Guía de Actividades de Taller VII proporcionada para el portafolio.
+- Documentación oficial de las herramientas mencionadas.

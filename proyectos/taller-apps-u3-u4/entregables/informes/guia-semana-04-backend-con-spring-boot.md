@@ -1,54 +1,57 @@
-# Semana 04 · Backend con Spring Boot
+# Semana 12 · Módulo 4: Desarrollo del Backend con Spring Boot
 
 **Autor:** Jheyssun Breydi Vargas Taipe  
 **Curso:** Taller VII: Desarrollo de Aplicaciones  
-**Tipo:** Informe de estudio y guía para la práctica
+**Tipo:** Informe de estudio y manual práctico
 
 ## Propósito
-Organizar los conceptos de la guía semanal y relacionarlos con una ruta de desarrollo Full-Stack. Este documento es material de estudio; no afirma haber realizado instalaciones o pruebas no documentadas.
 
-## Contenidos
+Explicar los 8 temas del Módulo 4 y relacionarlos con una plataforma educativa Full-Stack. Esta guía presenta procedimientos y criterios: registra como realizadas solamente las prácticas que ejecutes y compruebes.
 
-### 1. Spring Initializr crea el esqueleto del proyecto.
+## Desarrollo de las actividades
 
-Spring Initializr crea el esqueleto del proyecto. La decisión práctica debe considerar requisitos, validación, mantenibilidad y seguridad desde el inicio.
-### 2. MVC separa modelo, vista y controlador/API.
+### 1. Spring Boot y primer proyecto
 
-MVC separa modelo, vista y controlador/API. La decisión práctica debe considerar requisitos, validación, mantenibilidad y seguridad desde el inicio.
-### 3. Entidad JPA representa una tabla; configuración conecta MySQL.
+Spring Boot facilita configurar aplicaciones Java y servidor embebido. Genera un proyecto con Spring Web, Validation, Spring Data JPA y driver MySQL. Arranca primero un endpoint sencillo antes de conectar la base.
 
-Entidad JPA representa una tabla; configuración conecta MySQL. La decisión práctica debe considerar requisitos, validación, mantenibilidad y seguridad desde el inicio.
-### 4. Repository abstrae operaciones de persistencia.
+### 2. Estructura y patrón MVC
 
-Repository abstrae operaciones de persistencia. La decisión práctica debe considerar requisitos, validación, mantenibilidad y seguridad desde el inicio.
-### 5. Service aplica reglas de negocio y transacciones.
+Separa controller, service, repository, entity y dto. El controlador atiende HTTP; el servicio aplica reglas; el repositorio consulta persistencia. Evita lógica de negocio extensa y consultas dentro del controlador.
 
-Service aplica reglas de negocio y transacciones. La decisión práctica debe considerar requisitos, validación, mantenibilidad y seguridad desde el inicio.
-### 6. Controller publica endpoints REST.
+### 3. Entidades y conexión MySQL
 
-Controller publica endpoints REST. La decisión práctica debe considerar requisitos, validación, mantenibilidad y seguridad desde el inicio.
-### 7. CRUD expone create/read/update/delete.
+Mapea clases con @Entity, @Id y @GeneratedValue. Configura URL y credenciales mediante variables de entorno. No uses create-drop ni claves dentro de Git en producción; usa migraciones y verifica el esquema.
 
-CRUD expone create/read/update/delete. La decisión práctica debe considerar requisitos, validación, mantenibilidad y seguridad desde el inicio.
-### 8. Bean Validation y pruebas cubren entradas y errores.
+### 4. Spring Data JPA repositories
 
-Bean Validation y pruebas cubren entradas y errores. La decisión práctica debe considerar requisitos, validación, mantenibilidad y seguridad desde el inicio.
+JpaRepository ofrece operaciones CRUD. Métodos como findByCorreo derivan consultas; define una consulta explícita si mejora la claridad. Usa DTOs para no exponer campos internos de las entidades.
 
-## Aplicación práctica
-Antes de avanzar, dibuja el flujo de información, identifica las entradas y salidas, y verifica las operaciones con datos de prueba. Documenta comandos, versiones y capturas cuando realices la práctica en tu computadora.
+### 5. Servicios y reglas de negocio
 
-## Lista de comprobación
-- [ ] Reconozco cada componente y su responsabilidad.
-- [ ] Puedo explicar el flujo de datos con mis palabras.
-- [ ] Registré comandos, configuración y errores observados.
-- [ ] Protegí credenciales y usé datos ficticios.
+El servicio valida cupos, duplicados, estados y permisos; coordina repositorios y transacciones. Mantén la lógica reutilizable para que todos los controladores apliquen las mismas reglas.
 
-## Desarrollo ampliado
+### 6. Controladores y API REST
 
-En Spring MVC, un `@RestController` recibe HTTP y devuelve JSON; un servicio concentra reglas; un `JpaRepository` permite guardar y consultar entidades JPA. Configura la conexión MySQL mediante variables de entorno, crea DTOs para entradas/salidas y valida con anotaciones como `@NotBlank` y `@Positive`. Divide rutas por recurso (`/api/estudiantes`) y responde con códigos HTTP apropiados. Las pruebas de servicio cubren reglas; las de controlador cubren contrato y validación.
-## Infografía
-Consulta `../infografias/guia-semana-04-infografia.svg`.
+Expón recursos como /api/cursos. GET consulta; POST crea; PUT/PATCH actualiza; DELETE elimina. Devuelve códigos HTTP adecuados y respuestas consistentes; nunca publiques trazas internas.
 
-## Referencias técnicas
-- Documentación oficial de Java, Apache, MySQL, React, Spring, Docker o GitHub según los temas de la semana.
-- Guía de Actividades adjunta por el estudiante.
+### 7. Operaciones CRUD
+
+Implementa Crear, Leer, Actualizar y Eliminar siguiendo Controller → Service → Repository. Para cada caso define validación, respuesta y error esperado. Prueba por separado cada operación.
+
+### 8. Validación, excepciones y pruebas API
+
+Usa @NotBlank, @Email y @Valid en DTOs; centraliza errores con @ControllerAdvice. Prueba solicitudes válidas, campos vacíos, duplicados y recursos ausentes con MockMvc o un cliente API.
+
+## Evidencia y revisión
+
+Prepara una infografía propia y evidencia de la práctica del Módulo 4. Usa `../infografias/guia-semana-04-infografia.svg` como resumen visual. Documenta resultados reales, no supuestos.
+
+- [ ] Puedo explicar cada tema con mis palabras.
+- [ ] Usé datos ficticios y protegí credenciales.
+- [ ] Revisé errores y anoté resultados observados.
+- [ ] La evidencia corresponde a las actividades solicitadas.
+
+## Fuentes
+
+- Guía de Actividades de Taller VII proporcionada para el portafolio.
+- Documentación oficial de las herramientas mencionadas.

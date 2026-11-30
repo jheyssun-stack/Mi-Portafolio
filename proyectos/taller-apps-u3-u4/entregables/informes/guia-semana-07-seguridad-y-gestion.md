@@ -1,45 +1,33 @@
-# Semana 07 · Seguridad y gestión
+# Semana 15 · Módulo 7: Seguridad y funcionalidades avanzadas
 
 **Autor:** Jheyssun Breydi Vargas Taipe  
 **Curso:** Taller VII: Desarrollo de Aplicaciones  
-**Tipo:** Informe de estudio y guía para la práctica
+**Tipo:** Informe de estudio y manual práctico
 
 ## Propósito
-Organizar los conceptos de la guía semanal y relacionarlos con una ruta de desarrollo Full-Stack. Este documento es material de estudio; no afirma haber realizado instalaciones o pruebas no documentadas.
 
-## Contenidos
+Explicar los 2 temas del Módulo 7 y relacionarlos con una plataforma educativa Full-Stack. Esta guía presenta procedimientos y criterios: registra como realizadas solamente las prácticas que ejecutes y compruebes.
 
-### 1. Autenticación verifica identidad; autorización define permisos.
+## Desarrollo de las actividades
 
-Autenticación verifica identidad; autorización define permisos. La decisión práctica debe considerar requisitos, validación, mantenibilidad y seguridad desde el inicio.
-### 2. Spring Security aplica políticas en endpoints.
+### 1. Autenticación, autorización, roles, Spring Security y JWT
 
-Spring Security aplica políticas en endpoints. La decisión práctica debe considerar requisitos, validación, mantenibilidad y seguridad desde el inicio.
-### 3. JWT transporta claims firmados; no se guardan contraseñas en texto plano.
+Autenticación identifica; autorización decide permisos. Spring Security aplica filtros y reglas. Un JWT firmado debe validarse y expirar; nunca guardes contraseñas en texto plano ni aceptes roles enviados por el navegador.
 
-JWT transporta claims firmados; no se guardan contraseñas en texto plano. La decisión práctica debe considerar requisitos, validación, mantenibilidad y seguridad desde el inicio.
-### 4. Roles y permisos limitan acciones y rutas.
+### 2. Gestión educativa, permisos y rutas protegidas
 
-Roles y permisos limitan acciones y rutas. La decisión práctica debe considerar requisitos, validación, mantenibilidad y seguridad desde el inicio.
-### 5. Protege datos, valida entrada y aplica mínimo privilegio.
+Define permisos de alumno, docente y administrador en backend, también por propiedad del recurso. Oculta acciones no permitidas en React, pero valida cada endpoint en el servidor. Minimiza datos personales y registra cambios relevantes.
 
-Protege datos, valida entrada y aplica mínimo privilegio. La decisión práctica debe considerar requisitos, validación, mantenibilidad y seguridad desde el inicio.
+## Evidencia y revisión
 
-## Aplicación práctica
-Antes de avanzar, dibuja el flujo de información, identifica las entradas y salidas, y verifica las operaciones con datos de prueba. Documenta comandos, versiones y capturas cuando realices la práctica en tu computadora.
+Prepara una infografía propia y evidencia de la práctica del Módulo 7. Usa `../infografias/guia-semana-07-infografia.svg` como resumen visual. Documenta resultados reales, no supuestos.
 
-## Lista de comprobación
-- [ ] Reconozco cada componente y su responsabilidad.
-- [ ] Puedo explicar el flujo de datos con mis palabras.
-- [ ] Registré comandos, configuración y errores observados.
-- [ ] Protegí credenciales y usé datos ficticios.
+- [ ] Puedo explicar cada tema con mis palabras.
+- [ ] Usé datos ficticios y protegí credenciales.
+- [ ] Revisé errores y anoté resultados observados.
+- [ ] La evidencia corresponde a las actividades solicitadas.
 
-## Desarrollo ampliado
+## Fuentes
 
-Autenticación responde “quién eres”; autorización responde “qué puedes hacer”. Spring Security aplica reglas en rutas y métodos; roles agrupan permisos. JWT es un token firmado con expiración: el cliente lo presenta en cada petición y el servidor verifica firma, vencimiento y permisos. Contraseñas se almacenan con hash fuerte, nunca en texto claro. Esta aplicación de portafolio no agrega login por preferencia del autor; el informe explica el tema académico, no afirma que la demo pública proteja datos privados.
-## Infografía
-Consulta `../infografias/guia-semana-07-infografia.svg`.
-
-## Referencias técnicas
-- Documentación oficial de Java, Apache, MySQL, React, Spring, Docker o GitHub según los temas de la semana.
-- Guía de Actividades adjunta por el estudiante.
+- Guía de Actividades de Taller VII proporcionada para el portafolio.
+- Documentación oficial de las herramientas mencionadas.

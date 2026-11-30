@@ -1,7 +1,14 @@
-# Evidencias académicas · Taller II
+# Taller VII · Desarrollo de Aplicaciones
 
-Este directorio conserva las guías complementarias de las semanas 1–8 y las evidencias de las semanas 9–16 del proyecto **JHEYVX TECH**.
+Este directorio reúne recursos y entregables del curso. Las actividades de la Guía de Taller VII se muestran en el portafolio como **semanas 9–16**, correspondientes a sus **módulos 1–8**. Las semanas 1–8 del Taller I se mantienen aparte.
 
-La aplicación que corresponde al sílabo es una aplicación de escritorio en Java Swing, con JDBC/H2, inventario, ventas, transacciones, servicio TCP multihilo y pruebas automatizadas. El código editable está en `../jheyvx-tech-desktop/`. La ficha y las descargas están en `../../aplicacion/desarrollo-u3-u4/`.
+## Materiales de la guía
 
-Las semanas 9–16 incluyen un informe HTML/Markdown y una infografía SVG cada una. El portafolio web sirve como presentación y descarga: Java Swing se ejecuta en una computadora con Java 8 o posterior y no dentro del navegador. No requiere VPS ni cuenta de base de datos en la nube.
+- `entregables/informes/`: manuales de estudio HTML y Markdown por módulo.
+- `entregables/infografias/guia-semana-XX-infografia.svg`: infografía-resumen de cada módulo.
+- `entregables/infografias/modulo-1/`: seis láminas individuales de la Semana 9.
+- `entregables/informes/manual-usuario-aulavx.html`: manual del producto de demostración asociado a la semana 16.
+
+La lista en `entregables/informes/INICIO.html` explica la correspondencia entre las semanas y módulos. Los manuales describen procedimientos; una práctica se considera realizada solo después de ejecutarla y comprobarla.
+
+Los archivos del proyecto Java anterior se conservan fuera de esta lista de entregables y no representan las actividades actuales de la guía.

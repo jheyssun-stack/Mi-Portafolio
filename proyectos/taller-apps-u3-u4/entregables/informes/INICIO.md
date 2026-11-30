@@ -1,6 +1,7 @@
-# Evidencias del proyecto JHEYVX TECH
+# Guía actual del Taller VII · JHEYVX
 
-Esta carpeta conserva las guías independientes de las semanas 1–8. Las semanas 9–16 documentan el proyecto de escritorio Java Swing con JDBC/H2, transacciones, servidor TCP multihilo, pruebas y empaquetado JAR.
+Esta carpeta reúne los manuales de estudio para los módulos 1–8 de la Guía de Actividades. En el portafolio corresponden a las semanas 9–16; las semanas 1–8 del Taller I se conservan por separado.
 
-La aplicación y su código se encuentran en `../../../../proyectos/jheyvx-tech-desktop/`. Abre `../../../../aplicacion/desarrollo-u3-u4/index.html` para la ficha de descarga del portafolio.
+Cada módulo tiene una guía HTML, una versión Markdown editable y una infografía SVG. La semana 9 también conserva seis láminas individuales para sus seis temas. La semana 16 incluye el manual de usuario de AulaVX y el ZIP del código fuente.
 
+Los materiales explican los procedimientos y temas solicitados. Las instalaciones, pruebas y despliegues solo deben marcarse como realizados después de ejecutarlos y comprobarlos.

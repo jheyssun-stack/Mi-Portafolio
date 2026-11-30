@@ -329,9 +329,9 @@ const weeks = [
   {n:11, desc:"33 infografías: lista circular de pacientes y operaciones circulares con alumnos."},
   {n:12, desc:"27 infografías sobre citas médicas y operaciones de listas doblemente enlazadas."},
   {n:13, desc:"Listas circulares dobles: inserción, eliminación, búsqueda y métricas."},
-  {n:14, desc:"Árboles binarios: inserción, búsquedas, recorridos, reportes y casos.",
-  {n:15, desc:"Sin infografías publicadas todavía."},
-  {n:16, desc:"Sin infografías publicadas todavía."}
+  {n:14, desc:"Árboles binarios: inserción, búsquedas, recorridos, reportes y casos."},
+  {n:15, desc:"Sin infografías registradas todavía en esta semana."},
+  {n:16, desc:"Sin infografías registradas todavía en esta semana."}
 ];
 
 const titles6 = {
@@ -440,7 +440,7 @@ async function loadWeek(w, inside) {
     const result = await findWeekFiles(w.n);
     inside.replaceChildren();
     if (!result) {
-      inside.appendChild(make("div", "empty", `No hay imágenes locales registradas para la Semana ${w.n}.`));
+      inside.appendChild(make("div", "empty", `La Semana ${w.n} aún no tiene archivos cargados.`));
       return;
     }
     if (result.files.length) {
@@ -511,4 +511,5 @@ document.addEventListener("keydown", event => {
 <script type="module" src="../js/jheyvx-widget.js"></script>
 </body>
 </html>
+
 

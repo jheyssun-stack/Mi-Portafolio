@@ -1,51 +1,57 @@
-# Semana 08 · Pruebas y despliegue
+# Semana 16 · Módulo 8: Pruebas y despliegue a producción
 
 **Autor:** Jheyssun Breydi Vargas Taipe  
 **Curso:** Taller VII: Desarrollo de Aplicaciones  
-**Tipo:** Informe de estudio y guía para la práctica
+**Tipo:** Informe de estudio y manual práctico
 
 ## Propósito
-Organizar los conceptos de la guía semanal y relacionarlos con una ruta de desarrollo Full-Stack. Este documento es material de estudio; no afirma haber realizado instalaciones o pruebas no documentadas.
 
-## Contenidos
+Explicar los 8 temas del Módulo 8 y relacionarlos con una plataforma educativa Full-Stack. Esta guía presenta procedimientos y criterios: registra como realizadas solamente las prácticas que ejecutes y compruebes.
 
-### 1. Prueba integración y flujos principales antes de publicar.
+## Desarrollo de las actividades
 
-Prueba integración y flujos principales antes de publicar. La decisión práctica debe considerar requisitos, validación, mantenibilidad y seguridad desde el inicio.
-### 2. Empaqueta artefactos reproducibles de producción.
+### 1. Pruebas integrales y preparación
 
-Empaqueta artefactos reproducibles de producción. La decisión práctica debe considerar requisitos, validación, mantenibilidad y seguridad desde el inicio.
-### 3. Docker empaqueta aplicaciones en imágenes portables.
+Prueba el flujo navegador–API–base de datos, validaciones, errores y tamaños de pantalla. Usa datos ficticios, registra resultados observados y no declares realizadas pruebas que no ejecutaste.
 
-Docker empaqueta aplicaciones en imágenes portables. La decisión práctica debe considerar requisitos, validación, mantenibilidad y seguridad desde el inicio.
-### 4. Compose coordina frontend, backend y MySQL localmente.
+### 2. Artefactos de producción
 
-Compose coordina frontend, backend y MySQL localmente. La decisión práctica debe considerar requisitos, validación, mantenibilidad y seguridad desde el inicio.
-### 5. Variables de entorno separan configuración y secretos.
+Genera React con npm run build y backend con mvn clean package. Inspecciona archivos y logs. Los artefactos deben poder repetirse; no incluyas credenciales, cachés ni datos personales.
 
-Variables de entorno separan configuración y secretos. La decisión práctica debe considerar requisitos, validación, mantenibilidad y seguridad desde el inicio.
-### 6. Producción requiere HTTPS, persistencia y monitoreo.
+### 3. Docker y Docker Compose
 
-Producción requiere HTTPS, persistencia y monitoreo. La decisión práctica debe considerar requisitos, validación, mantenibilidad y seguridad desde el inicio.
-### 7. Entrega manual de usuario y código fuente.
+Docker empaqueta aplicación y dependencias en imágenes. Compose describe servicios, redes, volúmenes y variables del entorno local. Usa versiones mantenidas y no incrustes claves dentro de imágenes.
 
-Entrega manual de usuario y código fuente. La decisión práctica debe considerar requisitos, validación, mantenibilidad y seguridad desde el inicio.
+### 4. Contenerizar React, Spring Boot y MySQL
 
-## Aplicación práctica
-Antes de avanzar, dibuja el flujo de información, identifica las entradas y salidas, y verifica las operaciones con datos de prueba. Documenta comandos, versiones y capturas cuando realices la práctica en tu computadora.
+Define frontend, API y base de datos en una red privada. Persiste MySQL mediante volumen y gestiona disponibilidad con healthcheck/reintentos. Expón solo puertos necesarios.
 
-## Lista de comprobación
-- [ ] Reconozco cada componente y su responsabilidad.
-- [ ] Puedo explicar el flujo de datos con mis palabras.
-- [ ] Registré comandos, configuración y errores observados.
-- [ ] Protegí credenciales y usé datos ficticios.
+### 5. Variables de entorno y persistencia
 
-## Desarrollo ampliado
+Mantén credenciales y URL fuera del código. Documenta nombres en .env.example con valores ficticios; excluye el archivo real de Git. Usa volúmenes y un plan de copias cuya restauración se compruebe.
 
-Prueba reglas unitarias, integración API y un recorrido manual antes de desplegar. `docker compose` puede iniciar servicios locales: frontend, API y base SQL con volúmenes persistentes. Guarda configuración en `.env`, exclúyela del repositorio si contiene secretos y ofrece `.env.example` sin valores privados. El despliegue debe usar HTTPS, copias de seguridad y migraciones revisadas. GitHub Pages solo sirve el frontend estático; para ejecutar Spring Boot continuamente se requiere otro servidor, que no es parte de esta publicación gratuita.
-## Infografía
-Consulta `../infografias/guia-semana-08-infografia.svg`.
+### 6. Servidor, dominio y HTTPS
 
-## Referencias técnicas
-- Documentación oficial de Java, Apache, MySQL, React, Spring, Docker o GitHub según los temas de la semana.
-- Guía de Actividades adjunta por el estudiante.
+Elige alojamiento compatible y verifica límites gratuitos. Configura DNS, TLS, variables y reglas de red; restringe puertos y revisa logs. HTTPS protege el tránsito, pero no sustituye controles de acceso ni copias.
+
+### 7. Manual de usuario
+
+Explica requisitos, navegación, cursos, registro, acceso y ayuda. Añade capturas actuales y mensajes de error. No presentes como activa una función que aún no está implementada.
+
+### 8. Código fuente
+
+Entrega repositorio ordenado, README, licencia y .env.example ficticio. Excluye claves y datos privados. Documenta versiones y comandos de instalación, desarrollo, pruebas y compilación.
+
+## Evidencia y revisión
+
+Prepara una infografía propia y evidencia de la práctica del Módulo 8. Usa `../infografias/guia-semana-08-infografia.svg` como resumen visual. Documenta resultados reales, no supuestos.
+
+- [ ] Puedo explicar cada tema con mis palabras.
+- [ ] Usé datos ficticios y protegí credenciales.
+- [ ] Revisé errores y anoté resultados observados.
+- [ ] La evidencia corresponde a las actividades solicitadas.
+
+## Fuentes
+
+- Guía de Actividades de Taller VII proporcionada para el portafolio.
+- Documentación oficial de las herramientas mencionadas.
