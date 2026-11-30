@@ -1,0 +1,3 @@
+package edu.jheyvx.aulavx.entity;
+import jakarta.persistence.*;import java.time.LocalDate;
+@Entity @Table(name="enrollments",uniqueConstraints=@UniqueConstraint(columnNames={"student_id","course_id","term"})) public class Enrollment{@Id @GeneratedValue(strategy=GenerationType.IDENTITY) public Long id;@ManyToOne(fetch=FetchType.LAZY,optional=false) @JoinColumn(name="student_id",nullable=false) public Student student;@ManyToOne(fetch=FetchType.LAZY,optional=false) @JoinColumn(name="course_id",nullable=false) public Course course;@Column(nullable=false,length=20) public String term;@Column(nullable=false,length=20) public String status="ACTIVE";@Column(name="created_at",nullable=false) public LocalDate createdAt=LocalDate.now();}
