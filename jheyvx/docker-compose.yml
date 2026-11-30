@@ -27,6 +27,12 @@ services:
       ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@jheyvx.edu}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-JheyvxDemo2026!}
       FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-http://localhost:5173}
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      FACEBOOK_CLIENT_ID: ${FACEBOOK_CLIENT_ID:-}
+      FACEBOOK_CLIENT_SECRET: ${FACEBOOK_CLIENT_SECRET:-}
+      META_GRAPH_VERSION: ${META_GRAPH_VERSION:-v27.0}
     depends_on:
       db: {condition: service_healthy}
     networks: [jheyvx]

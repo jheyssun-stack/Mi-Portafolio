@@ -1,11 +1,109 @@
 package edu.jheyvx.aulavx.config;
-import edu.jheyvx.aulavx.entity.AppUser;import edu.jheyvx.aulavx.repo.Repositories.Users;import org.springframework.beans.factory.annotation.Value;import org.springframework.context.annotation.*;import org.springframework.http.HttpMethod;import org.springframework.security.authentication.AuthenticationManager;import org.springframework.security.authentication.dao.DaoAuthenticationProvider;import org.springframework.security.config.Customizer;import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;import org.springframework.security.config.http.SessionCreationPolicy;import org.springframework.security.core.userdetails.*;import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;import org.springframework.security.crypto.password.PasswordEncoder;import org.springframework.security.web.SecurityFilterChain;import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;import org.springframework.web.cors.*;import org.springframework.web.cors.UrlBasedCorsConfigurationSource;import java.util.List;
-@Configuration @EnableMethodSecurity public class SecurityConfig{
- @Value("${app.cors.allowed-origin}")String origin;
- @Bean UserDetailsService userDetailsService(Users users){return email->{AppUser u=users.findByEmailIgnoreCase(email).orElseThrow(()->new UsernameNotFoundException("Cuenta no encontrada."));if(!u.active)throw new org.springframework.security.authentication.DisabledException("Cuenta desactivada.");return User.withUsername(u.email).password(u.passwordHash).authorities("ROLE_"+u.role.name()).build();};}
- @Bean PasswordEncoder passwordEncoder(){return new BCryptPasswordEncoder();}
- @Bean DaoAuthenticationProvider authProvider(UserDetailsService uds,PasswordEncoder encoder){DaoAuthenticationProvider p=new DaoAuthenticationProvider();p.setUserDetailsService(uds);p.setPasswordEncoder(encoder);return p;}
- @Bean SecurityFilterChain filterChain(org.springframework.security.config.annotation.web.builders.HttpSecurity http,JwtFilter jwt,DaoAuthenticationProvider provider)throws Exception{return http.csrf(c->c.disable()).cors(Customizer.withDefaults()).sessionManagement(s->s.sessionCreationPolicy(SessionCreationPolicy.STATELESS)).authorizeHttpRequests(a->a.requestMatchers("/api/auth/login","/api/auth/register","/actuator/health","/error").permitAll().requestMatchers(HttpMethod.OPTIONS,"/**").permitAll().anyRequest().authenticated()).authenticationProvider(provider).addFilterBefore(jwt,UsernamePasswordAuthenticationFilter.class).build();}
- @Bean AuthenticationManager authenticationManager(AuthenticationConfiguration c)throws Exception{return c.getAuthenticationManager();}
- @Bean CorsConfigurationSource corsConfigurationSource(){CorsConfiguration c=new CorsConfiguration();c.setAllowedOrigins(List.of(origin));c.setAllowedMethods(List.of("GET","POST","PUT","PATCH","DELETE","OPTIONS"));c.setAllowedHeaders(List.of("Authorization","Content-Type"));UrlBasedCorsConfigurationSource s=new UrlBasedCorsConfigurationSource();s.registerCorsConfiguration("/**",c);return s;}
+
+import edu.jheyvx.aulavx.entity.AppUser;
+import edu.jheyvx.aulavx.repo.Repositories.Users;
+import java.util.List;
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
+import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.core.userdetails.User;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.oauth2.client.registration.ClientRegistrationRepository;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
+@Configuration
+@EnableMethodSecurity
+public class SecurityConfig {
+    @Value("${app.cors.allowed-origin}")
+    String origin;
+
+    @Bean
+    UserDetailsService userDetailsService(Users users) {
+        return email -> {
+            AppUser account = users.findByEmailIgnoreCase(email)
+                    .orElseThrow(() -> new UsernameNotFoundException("Cuenta no encontrada."));
+            if (!account.active) {
+                throw new org.springframework.security.authentication.DisabledException("Cuenta desactivada.");
+            }
+            return User.withUsername(account.email)
+                    .password(account.passwordHash)
+                    .authorities("ROLE_" + account.role.name())
+                    .build();
+        };
+    }
+
+    @Bean
+    PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
+
+    @Bean
+    DaoAuthenticationProvider authProvider(UserDetailsService users, PasswordEncoder encoder) {
+        DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
+        provider.setUserDetailsService(users);
+        provider.setPasswordEncoder(encoder);
+        return provider;
+    }
+
+    @Bean
+    SecurityFilterChain filterChain(
+            org.springframework.security.config.annotation.web.builders.HttpSecurity http,
+            JwtFilter jwt,
+            DaoAuthenticationProvider provider,
+            ObjectProvider<ClientRegistrationRepository> oauthClients,
+            OAuthLoginSuccessHandler oauthSuccess) throws Exception {
+        http.csrf(csrf -> csrf.disable())
+                .cors(Customizer.withDefaults())
+                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/api/auth/login", "/api/auth/register", "/api/auth/providers",
+                                "/api/auth/logout", "/actuator/health", "/error", "/oauth2/**",
+                                "/login/oauth2/**")
+                        .permitAll()
+                        .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                        .anyRequest().authenticated())
+                .authenticationProvider(provider)
+                .addFilterBefore(jwt, UsernamePasswordAuthenticationFilter.class);
+
+        if (oauthClients.getIfAvailable() != null) {
+            String safeFrontend = origin.replaceAll("/+$", "");
+            http.oauth2Login(login -> login
+                    .successHandler(oauthSuccess)
+                    .failureHandler((request, response, exception) ->
+                            response.sendRedirect(safeFrontend + "/?oauth=failed")));
+        }
+        return http.build();
+    }
+
+    @Bean
+    AuthenticationManager authenticationManager(AuthenticationConfiguration configuration) throws Exception {
+        return configuration.getAuthenticationManager();
+    }
+
+    @Bean
+    CorsConfigurationSource corsConfigurationSource() {
+        CorsConfiguration config = new CorsConfiguration();
+        config.setAllowedOrigins(List.of(origin));
+        config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
+        config.setAllowedHeaders(List.of("Authorization", "Content-Type"));
+        config.setAllowCredentials(true);
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/**", config);
+        return source;
+    }
 }

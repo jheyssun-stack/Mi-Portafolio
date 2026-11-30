@@ -4,10 +4,12 @@ Proyecto independiente para el curso **Taller de Desarrollo de Aplicaciones**. L
 
 ## Lo que incluye
 
-- `index.html`: portada interactiva lista para GitHub Pages. Incluye modo de demostración sin servicio y conserva los datos de demo en el navegador que se use.
+- `index.html`: portada de una pantalla para GitHub Pages, con acceso directo al aula y enlace al catálogo.
+- `cursos.html` y `curso.html`: catálogo de muestra con filtros y ficha individual por curso. Los cursos y precios son ejemplos; no se sincronizan con el panel estático.
+- `acceso.html`: entrada a la demostración local del panel. No sustituye el inicio de sesión conectado de la aplicación Full-Stack.
 - `campus/`: panel demostrativo en navegador con administración de estudiantes, catálogo, matrículas, notas y configuración de cobro manual.
-- `frontend/`: aplicación React con login y registro de estudiantes para el backend local.
-- `backend/`: API REST Spring Boot, MySQL, registro de cuentas con clave cifrada, validación, roles, cursos gratuitos/pagados y configuración de instrucciones/QR.
+- `frontend/`: aplicación React con registro por correo, acceso social Google/Facebook y roles para la API.
+- `backend/`: API REST Spring Boot y MySQL; contraseñas cifradas, cuentas sociales de estudiante, validación, roles y catálogo.
 - `docker-compose.yml`: entorno de desarrollo con MySQL, API y frontend.
 - `database/schema.sql`: esquema relacional MySQL.
 - `docs/semanas.html`: recorrido de las actividades del PDF y temas de las 16 semanas de Desarrollo de Aplicaciones del portafolio de referencia.
@@ -15,7 +17,7 @@ Proyecto independiente para el curso **Taller de Desarrollo de Aplicaciones**. L
 
 ## Ver la portada
 
-Abre `index.html` en un navegador. En GitHub Pages, habilita **Settings → Pages → Deploy from a branch → main / root**. El despliegue público solo hospeda archivos estáticos; el backend y la base de datos requieren un servicio aparte.
+Abre `index.html` en un navegador. En GitHub Pages, habilita **Settings → Pages → Deploy from a branch → main / root**. El despliegue público hospeda las páginas estáticas; las cuentas y la base de datos requieren ejecutar el Full-Stack en un servidor.
 
 ## Ejecutar la plataforma Full-Stack en una computadora
 
@@ -26,6 +28,17 @@ Abre `index.html` en un navegador. En GitHub Pages, habilita **Settings → Page
 5. Acceso inicial local: `admin@jheyvx.edu` / `JheyvxDemo2026!`. Cámbialo antes de usar datos reales.
 
 Detén el entorno con `docker compose down`. Los datos de MySQL permanecen en el volumen `mysql-data`; para borrarlos conscientemente, usa `docker compose down -v`.
+
+## Registro de estudiantes con Google y Facebook
+
+El formulario por correo ya crea usuarios con rol **Estudiante**. El inicio social queda preparado en el API y solo muestra botones activos al configurar sus proveedores. GitHub Pages por sí solo no ejecuta el API; para probarlo localmente, inicia el Full-Stack anterior.
+
+1. En Google Cloud Console crea credenciales OAuth para una aplicación web. En orígenes autorizados agrega `http://localhost:5173` y en URI de redirección autorizada agrega `http://localhost:5173/login/oauth2/code/google`.
+2. En Meta for Developers crea una app y habilita Facebook Login. Agrega `http://localhost:5173/login/oauth2/code/facebook` como URI OAuth válida.
+3. Copia `.env.example` a `.env`, completa `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `FACEBOOK_CLIENT_ID` y `FACEBOOK_CLIENT_SECRET`, y establece `SPRING_PROFILES_ACTIVE=oauth`.
+4. Ejecuta `docker compose up --build` de nuevo y abre `http://localhost:5173`. Las cuentas nuevas de Google/Facebook se crean como estudiantes; las cuentas de administración y docentes siguen usando su acceso habitual.
+
+Guarda las claves privadas únicamente en `.env` local y nunca las subas a GitHub ni las compartas en el chat. Para el sitio publicado, primero necesitas desplegar el API con HTTPS y registrar en Google/Meta las URI de redirección exactas de ese dominio; GitHub Pages no puede procesar el registro por sí solo.
 
 ## Seguridad
 
