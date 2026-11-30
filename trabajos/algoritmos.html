@@ -174,8 +174,16 @@ a { color: inherit; text-decoration: none; }
   border: 1px solid var(--line);
   border-radius: 13px;
   overflow: hidden;
-  background: #ffffff05;
+  background: linear-gradient(155deg, rgba(29,25,39,.96), rgba(10,13,22,.98));
   min-width: 0;
+  box-shadow: 0 16px 36px rgba(0,0,0,.22);
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(201,169,107,.72);
+  box-shadow: 0 22px 42px rgba(0,0,0,.34), 0 0 24px rgba(156,130,246,.12);
 }
 
 .card img {
@@ -184,15 +192,17 @@ a { color: inherit; text-decoration: none; }
   max-height: 650px;
   object-fit: contain;
   display: block;
-  background: #fff;
+  padding: 8px;
+  background: linear-gradient(145deg, #13121a, #201d28);
   cursor: zoom-in;
 }
 
 .cap {
   padding: 10px 12px;
-  color: #cbd7ea;
+  color: #e3dfeb;
   font-size: .9rem;
   overflow-wrap: anywhere;
+  border-top: 1px solid rgba(255,255,255,.07);
 }
 
 .btn:hover {
@@ -307,19 +317,19 @@ const BRANCH = "main";
 
 const weeks = [
   {n:1, desc:"Ejercicios y trabajos de la Semana 1."},
-  {n:2, desc:"Ejercicios y trabajos de la Semana 2."},
+  {n:2, desc:"Arreglos y matrices: 10 nuevas infografías de ejercicios aplicados."},
   {n:3, desc:"Ejercicios de programación en Java."},
-  {n:4, desc:"Actividades y ejercicios de programación."},
-  {n:5, desc:"Listas enlazadas en Java."},
+  {n:4, desc:"Métodos con alumnos e inventario: infografías de operaciones y consultas."},
+  {n:5, desc:"Listas y gestión académica: búsqueda, edición, matrícula y promedios."},
   {n:6, desc:"Pilas, inventario y control de historial."},
-  {n:7, desc:"Colas y procesamiento de datos."},
-  {n:8, desc:"Árboles y recorridos."},
+  {n:7, desc:"Colas FIFO aplicadas a turnos, pedidos y registro de alumnos."},
+  {n:8, desc:"Recursividad aplicada a exploración de archivos, inventario y árboles."},
   {n:9, desc:"Recursividad: Ackermann, evaluación de expresiones, costos de productos y dependencias."},
   {n:10, desc:"16 infografías sobre operaciones de una lista simplemente enlazada de alumnos."},
   {n:11, desc:"33 infografías: lista circular de pacientes y operaciones circulares con alumnos."},
   {n:12, desc:"27 infografías sobre citas médicas y operaciones de listas doblemente enlazadas."},
-  {n:13, desc:"Sin infografías publicadas todavía."},
-  {n:14, desc:"Sin infografías publicadas todavía."},
+  {n:13, desc:"Listas circulares dobles: inserción, eliminación, búsqueda y métricas."},
+  {n:14, desc:"Árboles binarios: inserción, búsquedas, recorridos, reportes y casos.",
   {n:15, desc:"Sin infografías publicadas todavía."},
   {n:16, desc:"Sin infografías publicadas todavía."}
 ];
@@ -501,3 +511,4 @@ document.addEventListener("keydown", event => {
 <script type="module" src="../js/jheyvx-widget.js"></script>
 </body>
 </html>
+
