@@ -36,7 +36,7 @@ Node.js ejecuta herramientas de frontend y npm administra paquetes y scripts. Ve
 
 ## Evidencia y revisión
 
-Prepara una infografía propia y evidencia de la práctica del Módulo 1. Usa `../infografias/guia-semana-01-infografia.svg` como resumen visual. Documenta resultados reales, no supuestos.
+Consulta las 6 infografías individuales del módulo en `../infografias/modulo-1.html` y acompáñalas con evidencia de la práctica real. Documenta resultados reales, no supuestos.
 
 - [ ] Puedo explicar cada tema con mis palabras.
 - [ ] Usé datos ficticios y protegí credenciales.

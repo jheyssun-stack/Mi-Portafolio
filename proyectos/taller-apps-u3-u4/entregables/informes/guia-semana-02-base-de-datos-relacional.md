@@ -32,7 +32,7 @@ INSERT agrega, SELECT consulta, UPDATE cambia y DELETE elimina. Prueba con datos
 
 ## Evidencia y revisión
 
-Prepara una infografía propia y evidencia de la práctica del Módulo 2. Usa `../infografias/guia-semana-02-infografia.svg` como resumen visual. Documenta resultados reales, no supuestos.
+Consulta las 5 infografías individuales del módulo en `../infografias/modulo-2.html` y acompáñalas con evidencia de la práctica real. Documenta resultados reales, no supuestos.
 
 - [ ] Puedo explicar cada tema con mis palabras.
 - [ ] Usé datos ficticios y protegí credenciales.

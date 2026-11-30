@@ -20,7 +20,7 @@ Define permisos de alumno, docente y administrador en backend, también por prop
 
 ## Evidencia y revisión
 
-Prepara una infografía propia y evidencia de la práctica del Módulo 7. Usa `../infografias/guia-semana-07-infografia.svg` como resumen visual. Documenta resultados reales, no supuestos.
+Consulta las 2 infografías individuales del módulo en `../infografias/modulo-7.html` y acompáñalas con evidencia de la práctica real. Documenta resultados reales, no supuestos.
 
 - [ ] Puedo explicar cada tema con mis palabras.
 - [ ] Usé datos ficticios y protegí credenciales.

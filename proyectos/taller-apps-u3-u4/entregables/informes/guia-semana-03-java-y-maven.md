@@ -32,7 +32,7 @@ Usa src/main/java y src/test/java; declara dependencias en pom.xml. Ejecuta mvn 
 
 ## Evidencia y revisión
 
-Prepara una infografía propia y evidencia de la práctica del Módulo 3. Usa `../infografias/guia-semana-03-infografia.svg` como resumen visual. Documenta resultados reales, no supuestos.
+Consulta las 5 infografías individuales del módulo en `../infografias/modulo-3.html` y acompáñalas con evidencia de la práctica real. Documenta resultados reales, no supuestos.
 
 - [ ] Puedo explicar cada tema con mis palabras.
 - [ ] Usé datos ficticios y protegí credenciales.

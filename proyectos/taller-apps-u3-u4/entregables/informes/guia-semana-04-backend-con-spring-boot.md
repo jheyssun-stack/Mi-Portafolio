@@ -44,7 +44,7 @@ Usa @NotBlank, @Email y @Valid en DTOs; centraliza errores con @ControllerAdvice
 
 ## Evidencia y revisión
 
-Prepara una infografía propia y evidencia de la práctica del Módulo 4. Usa `../infografias/guia-semana-04-infografia.svg` como resumen visual. Documenta resultados reales, no supuestos.
+Consulta las 8 infografías individuales del módulo en `../infografias/modulo-4.html` y acompáñalas con evidencia de la práctica real. Documenta resultados reales, no supuestos.
 
 - [ ] Puedo explicar cada tema con mis palabras.
 - [ ] Usé datos ficticios y protegí credenciales.

@@ -44,7 +44,7 @@ Entrega repositorio ordenado, README, licencia y .env.example ficticio. Excluye 
 
 ## Evidencia y revisión
 
-Prepara una infografía propia y evidencia de la práctica del Módulo 8. Usa `../infografias/guia-semana-08-infografia.svg` como resumen visual. Documenta resultados reales, no supuestos.
+Consulta las 8 infografías individuales del módulo en `../infografias/modulo-8.html` y acompáñalas con evidencia de la práctica real. Documenta resultados reales, no supuestos.
 
 - [ ] Puedo explicar cada tema con mis palabras.
 - [ ] Usé datos ficticios y protegí credenciales.

@@ -28,7 +28,7 @@ Define páginas y navegación con React Router. Incluye vistas de carga, error y
 
 ## Evidencia y revisión
 
-Prepara una infografía propia y evidencia de la práctica del Módulo 5. Usa `../infografias/guia-semana-05-infografia.svg` como resumen visual. Documenta resultados reales, no supuestos.
+Consulta las 4 infografías individuales del módulo en `../infografias/modulo-5.html` y acompáñalas con evidencia de la práctica real. Documenta resultados reales, no supuestos.
 
 - [ ] Puedo explicar cada tema con mis palabras.
 - [ ] Usé datos ficticios y protegí credenciales.
