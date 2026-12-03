@@ -9,14 +9,12 @@
 
 <style>
 :root {
-  --bg: #0b0a0f;
-  --panel: #17151d;
-  --text: #f3f0f6;
-  --muted: #b6b0bd;
-  --accent: #9c82f6;
-  --gold: #c9a96b;
-  --silver: #aaa4b4;
-  --line: #40394f;
+  --bg: #07111f;
+  --panel: #101d31;
+  --text: #eef4ff;
+  --muted: #9eb0c9;
+  --accent: #7c6cff;
+  --line: rgba(255,255,255,.12);
 }
 
 * { box-sizing: border-box; }
@@ -24,7 +22,7 @@
 body {
   margin: 0;
   font-family: "Segoe UI", Arial, sans-serif;
-  background: radial-gradient(ellipse at 12% 10%, rgba(156,130,246,.12), transparent 34rem), radial-gradient(ellipse at 92% 30%, rgba(201,169,107,.075), transparent 32rem), linear-gradient(145deg, #0d0c12, #09090d 72%);
+  background: radial-gradient(circle at top, #182a48, #07111f 60%);
   color: var(--text);
   line-height: 1.6;
 }
@@ -45,20 +43,20 @@ a { color: inherit; text-decoration: none; }
 }
 
 .brand { font-weight: 800; }
-.brand span { color: var(--accent); }
+.brand span { color: #a99cff; }
 
 .back, .btn {
   display: inline-block;
   padding: 10px 15px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: #17151d;
+  background: #ffffff09;
 }
 
-.hero { padding: 48px 0 42px; position: relative; }
+.hero { padding: 35px 0; }
 
 .eyebrow {
-  color: var(--gold);
+  color: #b8adff;
   font-weight: 800;
   letter-spacing: 2px;
 }
@@ -73,11 +71,6 @@ a { color: inherit; text-decoration: none; }
   color: var(--muted);
 }
 
-.hero h1 { letter-spacing: -.045em; text-shadow: 0 14px 45px rgba(156,130,246,.16); }
-.hero-stats { display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; }
-.hero-stats span { border:1px solid var(--line); border-radius:999px; padding:8px 13px; background:linear-gradient(135deg,#1b1821,#111016); color:#e6e1eb; font-size:.86rem; }
-.hero-stats b { color:var(--gold); margin-right:5px; }
-
 .weeks {
   display: grid;
   gap: 15px;
@@ -85,14 +78,11 @@ a { color: inherit; text-decoration: none; }
 }
 
 .week {
-  background: linear-gradient(145deg, #191720, #101016 72%);
+  background: linear-gradient(145deg, #15253d, #091423);
   border: 1px solid var(--line);
   border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 18px 42px rgba(0,0,0,.22);
-  transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
 }
-.week:hover { border-color:rgba(201,169,107,.48); box-shadow:0 24px 52px rgba(0,0,0,.32); }
 
 .week > summary {
   list-style: none;
@@ -127,9 +117,8 @@ a { color: inherit; text-decoration: none; }
   height: 48px;
   flex-shrink: 0;
   border-radius: 14px;
-  background: linear-gradient(145deg,#312843,#211c2c);
-  border:1px solid rgba(156,130,246,.35);
-  color: #e4d9ff;
+  background: #7c6cff24;
+  color: #cfc8ff;
   font-weight: 900;
 }
 
@@ -137,9 +126,9 @@ a { color: inherit; text-decoration: none; }
 .week p { margin: 4px 0 0; }
 
 .pill {
-  border: 1px solid rgba(201,169,107,.48);
-  background: rgba(201,169,107,.09);
-  color: #e2cf9e;
+  border: 1px solid #7c6cff66;
+  background: #7c6cff20;
+  color: #d4ceff;
   border-radius: 999px;
   padding: 6px 10px;
   font-size: .8rem;
@@ -185,7 +174,7 @@ a { color: inherit; text-decoration: none; }
   border: 1px solid var(--line);
   border-radius: 13px;
   overflow: hidden;
-  background: linear-gradient(155deg, #1a1720, #100f14 82%);
+  background: linear-gradient(155deg, rgba(29,25,39,.96), rgba(10,13,22,.98));
   min-width: 0;
   box-shadow: 0 16px 36px rgba(0,0,0,.22);
   transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
@@ -204,7 +193,7 @@ a { color: inherit; text-decoration: none; }
   object-fit: contain;
   display: block;
   padding: 8px;
-  background: linear-gradient(145deg, #0d0c12, #201c29);
+  background: linear-gradient(145deg, #13121a, #201d28);
   cursor: zoom-in;
 }
 
@@ -217,8 +206,8 @@ a { color: inherit; text-decoration: none; }
 }
 
 .btn:hover {
-  border-color: var(--gold);
-  background: rgba(156,130,246,.12);
+  border-color: #b56cff;
+  background: #7c6cff18;
 }
 
 .links {
@@ -263,8 +252,6 @@ footer {
   object-fit: contain;
 }
 
-.lightbox-caption { position:absolute; left:50%; bottom:22px; transform:translateX(-50%); max-width:min(90vw,900px); padding:10px 16px; border:1px solid var(--line); border-radius:999px; background:rgba(16,15,20,.92); color:#e8e3ed; font-size:.9rem; text-align:center; }
-
 .close {
   position: absolute;
   right: 20px;
@@ -304,8 +291,10 @@ footer {
 <section class="hero">
   <div class="eyebrow">PORTAFOLIO ACADÉMICO · UPLA</div>
   <h1>Algoritmos</h1>
-  <p>Estructuras de datos explicadas con diagramas, pasos, pseudocódigo y ejemplos de comprobación.</p>
-  <div class="hero-stats" aria-label="Resumen del material"><span><b>177</b> láminas en semanas 9–14</span><span><b>6</b> semanas con material</span><span>Grafito · violeta · oro</span></div>
+  <p>
+    Abre una semana para explorar las infografías disponibles.
+    Las láminas resumen cada tema con diagramas y ejemplos de estudio.
+  </p>
 </section>
 
 <main class="weeks" id="weeks"></main>
@@ -319,7 +308,6 @@ footer {
 <div class="lightbox" id="lightbox">
   <button class="close" id="closeLightbox" aria-label="Cerrar">×</button>
   <img id="lightboxImg" alt="Imagen ampliada">
-  <div class="lightbox-caption" id="lightboxCaption" aria-live="polite"></div>
 </div>
 
 <script>
@@ -402,14 +390,11 @@ function addImageCard(gallery, file) {
   img.loading = "lazy";
   img.addEventListener("click", () => {
     document.getElementById("lightboxImg").src = src;
-    document.getElementById("lightboxImg").alt = file.name;
-    document.getElementById("lightboxCaption").textContent = `Lámina ${file.name.replace(/\.[^.]+$/, "").replace(/[-_]/g, " ")}`;
     document.getElementById("lightbox").classList.add("open");
   });
   img.onerror = () => card.remove();
   card.appendChild(img);
-  const label = file.name.match(/(?:infografia[-_])?(\d{1,2})/i)?.[1];
-  card.appendChild(make("div", "cap", label ? `LÁMINA ${String(label).padStart(2,"0")} · Abrir para ampliar` : "Abrir infografía para ampliar"));
+  card.appendChild(make("div", "cap", file.name));
   gallery.appendChild(card);
 }
 

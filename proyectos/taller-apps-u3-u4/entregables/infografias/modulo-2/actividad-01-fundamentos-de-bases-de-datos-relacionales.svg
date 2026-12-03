@@ -13,28 +13,30 @@
 <text x="1426" y="289" fill="#c9b581" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" text-anchor="end" letter-spacing="1">CONCEPTO  ·  EJEMPLO  ·  COMPROBACIÓN</text>
 <rect x="64" y="330" width="620" height="332" rx="24" fill="#202129" stroke="#393540" stroke-width="2"/><rect x="64" y="330" width="8" height="332" rx="4" fill="#c9b581"/>
 <text x="100" y="379" fill="#c9b581" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="800" text-anchor="start" letter-spacing="1">🎯  PROPÓSITO</text>
-<text x="100" y="425" fill="#e0dbe6" font-family="Segoe UI,Arial,sans-serif" font-size="23" font-weight="450" text-anchor="start" letter-spacing="0">Organizar información en tablas conectadas</text><text x="100" y="459" fill="#e0dbe6" font-family="Segoe UI,Arial,sans-serif" font-size="23" font-weight="450" text-anchor="start" letter-spacing="0">mediante identificadores para evitar duplicidad</text><text x="100" y="493" fill="#e0dbe6" font-family="Segoe UI,Arial,sans-serif" font-size="23" font-weight="450" text-anchor="start" letter-spacing="0">y preservar consistencia.</text>
+<text x="100" y="425" fill="#e0dbe6" font-family="Segoe UI,Arial,sans-serif" font-size="21" font-weight="6" text-anchor="start" letter-spacing="0">Organizar información en tablas</text><text x="100" y="457" fill="#e0dbe6" font-family="Segoe UI,Arial,sans-serif" font-size="21" font-weight="6" text-anchor="start" letter-spacing="0">conectadas mediante identificadores</text><text x="100" y="489" fill="#e0dbe6" font-family="Segoe UI,Arial,sans-serif" font-size="21" font-weight="6" text-anchor="start" letter-spacing="0">para evitar duplicidad y preservar</text><text x="100" y="521" fill="#e0dbe6" font-family="Segoe UI,Arial,sans-serif" font-size="21" font-weight="6" text-anchor="start" letter-spacing="0">consistencia.</text>
+<circle cx="610" cy="527" r="63" fill="#0c0e13" stroke="#c9b581" stroke-width="2"/><circle cx="610" cy="527" r="52" fill="none" stroke="#9483bc" stroke-width="1" stroke-dasharray="4 7"/>
+<g transform="translate(610 527) scale(1.65) translate(-610 -527)"><g fill="none" stroke="#c9b581" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m596 517 13 9m5 0 12-10m-17 13-9 12m18-12 10 12"/><circle cx="594" cy="515" r="5"/><circle cx="626" cy="515" r="5"/><circle cx="610" cy="529" r="6"/><circle cx="599" cy="544" r="5"/><circle cx="624" cy="544" r="5"/></g></g>
 <text x="100" y="605" fill="#9483bc" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="800" text-anchor="start" letter-spacing="2">IDEA CLAVE</text>
-<text x="100" y="635" fill="#adb8c7" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="100" text-anchor="start" letter-spacing="0">Una fila representa un registro.</text>
+<text x="100" y="635" fill="#adb8c7" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="2" text-anchor="start" letter-spacing="0">Una fila representa un registro.</text>
 <rect x="710" y="330" width="726" height="332" rx="24" fill="#17171e" stroke="#494253" stroke-width="2"/><rect x="710" y="330" width="8" height="332" rx="4" fill="#9483bc"/>
 <text x="750" y="379" fill="#c9b581" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="800" text-anchor="start" letter-spacing="1">🧭  MAPA DEL PROCESO</text>
-<rect x="750" y="465" width="149" height="100" rx="18" fill="#0c0e13" stroke="#adb8c7" stroke-width="2"/>
-<circle cx="824" cy="489" r="12" fill="#9483bc"/>
-<text x="824.375" y="524" fill="#f0ecf4" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="750" text-anchor="middle" letter-spacing="0">TABLAS</text>
-<path d="M901 516h13m-5-7 7 7-7 7" fill="none" stroke="#c9b581" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="916" y="465" width="149" height="100" rx="18" fill="#0c0e13" stroke="#9483bc" stroke-width="2"/>
-<circle cx="990" cy="489" r="12" fill="#9483bc"/>
-<text x="990.125" y="524" fill="#f0ecf4" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="750" text-anchor="middle" letter-spacing="0">FILAS</text>
-<path d="M1066 516h13m-5-7 7 7-7 7" fill="none" stroke="#c9b581" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="1082" y="465" width="149" height="100" rx="18" fill="#0c0e13" stroke="#adb8c7" stroke-width="2"/>
-<circle cx="1156" cy="489" r="12" fill="#9483bc"/>
-<text x="1155.875" y="524" fill="#f0ecf4" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="750" text-anchor="middle" letter-spacing="0">PK</text>
-<path d="M1232 516h13m-5-7 7 7-7 7" fill="none" stroke="#c9b581" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="1247" y="465" width="149" height="100" rx="18" fill="#0c0e13" stroke="#c9b581" stroke-width="2"/>
-<circle cx="1322" cy="489" r="12" fill="#c9b581"/>
-<text x="1321.625" y="524" fill="#f0ecf4" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="750" text-anchor="middle" letter-spacing="0">RELACIONES</text>
-<text x="750" y="608" fill="#adb8c7" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="200" text-anchor="start" letter-spacing="0">TABLAS → FILAS → PK → RELACIONES</text>
-<text x="750" y="640" fill="#9483bc" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="start" letter-spacing="1">SIGUE LA INFORMACIÓN DE IZQUIERDA A DERECHA</text>
+<rect x="750" y="453" width="149" height="126" rx="18" fill="#0c0e13" stroke="#adb8c7" stroke-width="2"/>
+<g fill="none" stroke="#9483bc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="803.375" y="471" width="42" height="34" rx="3"/><path d="M803.375 483h42m-28-12v34m14-34v34"/></g>
+<text x="824.375" y="541" fill="#f0ecf4" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="750" text-anchor="middle" letter-spacing="0">TABLAS</text>
+<path d="M901 515h13m-5-7 7 7-7 7" fill="none" stroke="#c9b581" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="916" y="453" width="149" height="126" rx="18" fill="#0c0e13" stroke="#9483bc" stroke-width="2"/>
+<g fill="none" stroke="#9483bc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="990.125" cy="474" rx="19" ry="7"/><path d="M971.125 474v27c0 9 38 9 38 0v-27M971.125 487c0 9 38 9 38 0"/></g>
+<text x="990.125" y="541" fill="#f0ecf4" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="750" text-anchor="middle" letter-spacing="0">FILAS</text>
+<path d="M1066 515h13m-5-7 7 7-7 7" fill="none" stroke="#c9b581" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1082" y="453" width="149" height="126" rx="18" fill="#0c0e13" stroke="#adb8c7" stroke-width="2"/>
+<g fill="none" stroke="#9483bc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="1134.875" y="471" width="42" height="34" rx="3"/><path d="M1134.875 483h42m-28-12v34m14-34v34"/></g>
+<text x="1155.875" y="541" fill="#f0ecf4" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="750" text-anchor="middle" letter-spacing="0">PK</text>
+<path d="M1232 515h13m-5-7 7 7-7 7" fill="none" stroke="#c9b581" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1247" y="453" width="149" height="126" rx="18" fill="#0c0e13" stroke="#c9b581" stroke-width="2"/>
+<g fill="none" stroke="#c9b581" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m1307.625 478 13 9m5 0 12-10m-17 13-9 12m18-12 10 12"/><circle cx="1305.625" cy="476" r="5"/><circle cx="1337.625" cy="476" r="5"/><circle cx="1321.625" cy="490" r="6"/><circle cx="1310.625" cy="505" r="5"/><circle cx="1335.625" cy="505" r="5"/></g>
+<text x="1321.625" y="541" fill="#f0ecf4" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="750" text-anchor="middle" letter-spacing="0">RELACIONES</text>
+<text x="750" y="610" fill="#adb8c7" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="200" text-anchor="start" letter-spacing="0">TABLAS → FILAS → PK → RELACIONES</text>
+<text x="750" y="642" fill="#9483bc" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="start" letter-spacing="1">FLUJO VISUAL · CADA ICONO REPRESENTA UNA PIEZA REAL</text>
 <text x="72" y="726" fill="#c9b581" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="800" text-anchor="start" letter-spacing="1">⚙  DESARROLLO PASO A PASO</text>
 <rect x="64" y="755" width="432" height="220" rx="24" fill="#202129" stroke="#393540" stroke-width="2"/><rect x="64" y="755" width="8" height="220" rx="4" fill="#9483bc"/>
 <circle cx="110" cy="803" r="23" fill="#0c0e13" stroke="#9483bc" stroke-width="2"/>
@@ -69,11 +71,15 @@
 <text x="982" y="1110" fill="#c9b581" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="800" text-anchor="start" letter-spacing="1">▶  EJEMPLO DE EJECUCIÓN</text>
 <rect x="980" y="1140" width="422" height="46" rx="12" fill="#0c0e13" stroke="#37313f"/>
 <text x="1000" y="1170" fill="#9483bc" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="800" text-anchor="start" letter-spacing="1">CASO DE PRUEBA</text>
-<text x="990" y="1232" fill="#e7e1ec" font-family="Consolas,monospace" font-size="18" font-weight="600" text-anchor="start" letter-spacing="0">estudiante(id=1, correo único)</text>
-<text x="990" y="1267" fill="#adb8c7" font-family="Consolas,monospace" font-size="18" font-weight="600" text-anchor="start" letter-spacing="0">La PK identifica una fila sin ambigüedad.</text>
-<rect x="980" y="1492" width="422" height="160" rx="20" fill="#0c0e13" stroke="#c9b581" stroke-width="2"/>
-<text x="1010" y="1533" fill="#c9b581" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="800" text-anchor="start" letter-spacing="1">✓  QUÉ DEBES OBSERVAR</text>
-<text x="1010" y="1578" fill="#e7e1ec" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="250" text-anchor="start" letter-spacing="0">Una columna define un atributo y</text><text x="1010" y="1605" fill="#e7e1ec" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="250" text-anchor="start" letter-spacing="0">su tipo.</text>
+<rect x="980" y="1200" width="422" height="222" rx="16" fill="#090b10" stroke="#494253" stroke-width="2"/>
+<path d="M980 1240h422" stroke="#393540"/>
+<circle cx="1004" cy="1220" r="6" fill="#b76c77"/><circle cx="1024" cy="1220" r="6" fill="#c9b581"/><circle cx="1044" cy="1220" r="6" fill="#8aa88d"/>
+<text x="1070" y="1225" fill="#adb8c7" font-family="Consolas,monospace" font-size="12" font-weight="700" text-anchor="start" letter-spacing="1">CONSOLA · SALIDA ESPERADA</text>
+<text x="990" y="1272" fill="#e7e1ec" font-family="Consolas,monospace" font-size="18" font-weight="600" text-anchor="start" letter-spacing="0">estudiante(id=1, correo único)</text>
+<text x="990" y="1307" fill="#adb8c7" font-family="Consolas,monospace" font-size="18" font-weight="600" text-anchor="start" letter-spacing="0">La PK identifica una fila sin ambigüedad.</text>
+<rect x="980" y="1450" width="422" height="202" rx="20" fill="#0c0e13" stroke="#c9b581" stroke-width="2"/>
+<text x="1010" y="1493" fill="#c9b581" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="800" text-anchor="start" letter-spacing="1">✓  QUÉ DEBES OBSERVAR</text>
+<text x="1010" y="1538" fill="#e7e1ec" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="250" text-anchor="start" letter-spacing="0">Una columna define un atributo y</text><text x="1010" y="1565" fill="#e7e1ec" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="250" text-anchor="start" letter-spacing="0">su tipo.</text>
 <text x="72" y="1761" fill="#c9b581" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="800" text-anchor="start" letter-spacing="1">✦  PUNTOS DE CONTROL</text>
 <rect x="64" y="1790" width="432" height="106" rx="18" fill="#202129" stroke="#393540"/>
 <circle cx="94" cy="1824" r="7" fill="#9483bc"/>

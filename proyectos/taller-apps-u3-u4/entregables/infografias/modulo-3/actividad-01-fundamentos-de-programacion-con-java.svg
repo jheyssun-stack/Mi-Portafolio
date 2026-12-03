@@ -13,28 +13,30 @@
 <text x="1426" y="289" fill="#d0b77d" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" text-anchor="end" letter-spacing="1">CONCEPTO  ·  EJEMPLO  ·  COMPROBACIÓN</text>
 <rect x="64" y="330" width="620" height="332" rx="24" fill="#25212a" stroke="#393540" stroke-width="2"/><rect x="64" y="330" width="8" height="332" rx="4" fill="#d0b77d"/>
 <text x="100" y="379" fill="#d0b77d" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="800" text-anchor="start" letter-spacing="1">🎯  PROPÓSITO</text>
-<text x="100" y="425" fill="#e0dbe6" font-family="Segoe UI,Arial,sans-serif" font-size="23" font-weight="450" text-anchor="start" letter-spacing="0">Escribir una solución pequeña usando tipos,</text><text x="100" y="459" fill="#e0dbe6" font-family="Segoe UI,Arial,sans-serif" font-size="23" font-weight="450" text-anchor="start" letter-spacing="0">variables, operadores, condicionales y ciclos</text><text x="100" y="493" fill="#e0dbe6" font-family="Segoe UI,Arial,sans-serif" font-size="23" font-weight="450" text-anchor="start" letter-spacing="0">con una entrada y salida claras.</text>
+<text x="100" y="425" fill="#e0dbe6" font-family="Segoe UI,Arial,sans-serif" font-size="21" font-weight="6" text-anchor="start" letter-spacing="0">Escribir una solución pequeña usando</text><text x="100" y="457" fill="#e0dbe6" font-family="Segoe UI,Arial,sans-serif" font-size="21" font-weight="6" text-anchor="start" letter-spacing="0">tipos, variables, operadores,</text><text x="100" y="489" fill="#e0dbe6" font-family="Segoe UI,Arial,sans-serif" font-size="21" font-weight="6" text-anchor="start" letter-spacing="0">condicionales y ciclos con una</text><text x="100" y="521" fill="#e0dbe6" font-family="Segoe UI,Arial,sans-serif" font-size="21" font-weight="6" text-anchor="start" letter-spacing="0">entrada y salida claras.</text>
+<circle cx="610" cy="527" r="63" fill="#0b0c11" stroke="#d0b77d" stroke-width="2"/><circle cx="610" cy="527" r="52" fill="none" stroke="#9f8cc7" stroke-width="1" stroke-dasharray="4 7"/>
+<g transform="translate(610 527) scale(1.65) translate(-610 -527)"><g fill="none" stroke="#d0b77d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="595" y="512" width="30" height="30" rx="5"/><rect x="603" y="520" width="14" height="14" rx="2"/><path d="M602 505v7m16-7v7m-16 30v7m16-7v7m-29-23h7m-7 12h7m30-12h7m-7 12h7"/></g></g>
 <text x="100" y="605" fill="#9f8cc7" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="800" text-anchor="start" letter-spacing="2">IDEA CLAVE</text>
-<text x="100" y="635" fill="#acb4bf" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="100" text-anchor="start" letter-spacing="0">Java distingue mayúsculas de minúsculas.</text>
+<text x="100" y="635" fill="#acb4bf" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="2" text-anchor="start" letter-spacing="0">Java distingue mayúsculas de minúsculas.</text>
 <rect x="710" y="330" width="726" height="332" rx="24" fill="#17171e" stroke="#494253" stroke-width="2"/><rect x="710" y="330" width="8" height="332" rx="4" fill="#9f8cc7"/>
 <text x="750" y="379" fill="#d0b77d" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="800" text-anchor="start" letter-spacing="1">🧭  MAPA DEL PROCESO</text>
-<rect x="750" y="465" width="149" height="100" rx="18" fill="#0b0c11" stroke="#acb4bf" stroke-width="2"/>
-<circle cx="824" cy="489" r="12" fill="#9f8cc7"/>
-<text x="824.375" y="524" fill="#f0ecf4" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="750" text-anchor="middle" letter-spacing="0">ENTRADA</text>
-<path d="M901 516h13m-5-7 7 7-7 7" fill="none" stroke="#d0b77d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="916" y="465" width="149" height="100" rx="18" fill="#0b0c11" stroke="#9f8cc7" stroke-width="2"/>
-<circle cx="990" cy="489" r="12" fill="#9f8cc7"/>
-<text x="990.125" y="524" fill="#f0ecf4" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="750" text-anchor="middle" letter-spacing="0">VARIABLES</text>
-<path d="M1066 516h13m-5-7 7 7-7 7" fill="none" stroke="#d0b77d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="1082" y="465" width="149" height="100" rx="18" fill="#0b0c11" stroke="#acb4bf" stroke-width="2"/>
-<circle cx="1156" cy="489" r="12" fill="#9f8cc7"/>
-<text x="1155.875" y="524" fill="#f0ecf4" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="750" text-anchor="middle" letter-spacing="0">LÓGICA</text>
-<path d="M1232 516h13m-5-7 7 7-7 7" fill="none" stroke="#d0b77d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="1247" y="465" width="149" height="100" rx="18" fill="#0b0c11" stroke="#d0b77d" stroke-width="2"/>
-<circle cx="1322" cy="489" r="12" fill="#d0b77d"/>
-<text x="1321.625" y="524" fill="#f0ecf4" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="750" text-anchor="middle" letter-spacing="0">SALIDA</text>
-<text x="750" y="608" fill="#acb4bf" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="200" text-anchor="start" letter-spacing="0">ENTRADA → VARIABLES → LÓGICA → SALIDA</text>
-<text x="750" y="640" fill="#9f8cc7" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" text-anchor="start" letter-spacing="1">SIGUE LA INFORMACIÓN DE IZQUIERDA A DERECHA</text>
+<rect x="750" y="453" width="149" height="126" rx="18" fill="#0b0c11" stroke="#acb4bf" stroke-width="2"/>
+<g fill="none" stroke="#9f8cc7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m813.375 473-13 15 13 15m22-30 13 15-13 15m-2-34-12 38"/></g>
+<text x="824.375" y="541" fill="#f0ecf4" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="750" text-anchor="middle" letter-spacing="0">ENTRADA</text>
+<path d="M901 515h13m-5-7 7 7-7 7" fill="none" stroke="#d0b77d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="916" y="453" width="149" height="126" rx="18" fill="#0b0c11" stroke="#9f8cc7" stroke-width="2"/>
+<g fill="none" stroke="#9f8cc7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m979.125 473-13 15 13 15m22-30 13 15-13 15m-2-34-12 38"/></g>
+<text x="990.125" y="541" fill="#f0ecf4" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="750" text-anchor="middle" letter-spacing="0">VARIABLES</text>
+<path d="M1066 515h13m-5-7 7 7-7 7" fill="none" stroke="#d0b77d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1082" y="453" width="149" height="126" rx="18" fill="#0b0c11" stroke="#acb4bf" stroke-width="2"/>
+<g fill="none" stroke="#9f8cc7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m1144.875 473-13 15 13 15m22-30 13 15-13 15m-2-34-12 38"/></g>
+<text x="1155.875" y="541" fill="#f0ecf4" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="750" text-anchor="middle" letter-spacing="0">LÓGICA</text>
+<path d="M1232 515h13m-5-7 7 7-7 7" fill="none" stroke="#d0b77d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1247" y="453" width="149" height="126" rx="18" fill="#0b0c11" stroke="#d0b77d" stroke-width="2"/>
+<g fill="none" stroke="#d0b77d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m1310.625 473-13 15 13 15m22-30 13 15-13 15m-2-34-12 38"/></g>
+<text x="1321.625" y="541" fill="#f0ecf4" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="750" text-anchor="middle" letter-spacing="0">SALIDA</text>
+<text x="750" y="610" fill="#acb4bf" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="200" text-anchor="start" letter-spacing="0">ENTRADA → VARIABLES → LÓGICA → SALIDA</text>
+<text x="750" y="642" fill="#9f8cc7" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" text-anchor="start" letter-spacing="1">FLUJO VISUAL · CADA ICONO REPRESENTA UNA PIEZA REAL</text>
 <text x="72" y="726" fill="#d0b77d" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="800" text-anchor="start" letter-spacing="1">⚙  DESARROLLO PASO A PASO</text>
 <rect x="64" y="755" width="432" height="220" rx="24" fill="#25212a" stroke="#393540" stroke-width="2"/><rect x="64" y="755" width="8" height="220" rx="4" fill="#9f8cc7"/>
 <circle cx="110" cy="803" r="23" fill="#0b0c11" stroke="#9f8cc7" stroke-width="2"/>
@@ -69,11 +71,15 @@
 <text x="982" y="1110" fill="#d0b77d" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="800" text-anchor="start" letter-spacing="1">▶  EJEMPLO DE EJECUCIÓN</text>
 <rect x="980" y="1140" width="422" height="46" rx="12" fill="#0b0c11" stroke="#37313f"/>
 <text x="1000" y="1170" fill="#9f8cc7" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="800" text-anchor="start" letter-spacing="1">CASO DE PRUEBA</text>
-<text x="990" y="1232" fill="#e7e1ec" font-family="Consolas,monospace" font-size="18" font-weight="600" text-anchor="start" letter-spacing="0">Entrada: nota = 16</text>
-<text x="990" y="1267" fill="#acb4bf" font-family="Consolas,monospace" font-size="18" font-weight="600" text-anchor="start" letter-spacing="0">Salida: Aprobado</text>
-<rect x="980" y="1492" width="422" height="160" rx="20" fill="#0b0c11" stroke="#d0b77d" stroke-width="2"/>
-<text x="1010" y="1533" fill="#d0b77d" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="800" text-anchor="start" letter-spacing="1">✓  QUÉ DEBES OBSERVAR</text>
-<text x="1010" y="1578" fill="#e7e1ec" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="250" text-anchor="start" letter-spacing="0">El tipo limita las operaciones</text><text x="1010" y="1605" fill="#e7e1ec" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="250" text-anchor="start" letter-spacing="0">válidas.</text>
+<rect x="980" y="1200" width="422" height="222" rx="16" fill="#090b10" stroke="#494253" stroke-width="2"/>
+<path d="M980 1240h422" stroke="#393540"/>
+<circle cx="1004" cy="1220" r="6" fill="#b76c77"/><circle cx="1024" cy="1220" r="6" fill="#d0b77d"/><circle cx="1044" cy="1220" r="6" fill="#8aa88d"/>
+<text x="1070" y="1225" fill="#acb4bf" font-family="Consolas,monospace" font-size="12" font-weight="700" text-anchor="start" letter-spacing="1">CONSOLA · SALIDA ESPERADA</text>
+<text x="990" y="1272" fill="#e7e1ec" font-family="Consolas,monospace" font-size="18" font-weight="600" text-anchor="start" letter-spacing="0">Entrada: nota = 16</text>
+<text x="990" y="1307" fill="#acb4bf" font-family="Consolas,monospace" font-size="18" font-weight="600" text-anchor="start" letter-spacing="0">Salida: Aprobado</text>
+<rect x="980" y="1450" width="422" height="202" rx="20" fill="#0b0c11" stroke="#d0b77d" stroke-width="2"/>
+<text x="1010" y="1493" fill="#d0b77d" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="800" text-anchor="start" letter-spacing="1">✓  QUÉ DEBES OBSERVAR</text>
+<text x="1010" y="1538" fill="#e7e1ec" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="250" text-anchor="start" letter-spacing="0">El tipo limita las operaciones</text><text x="1010" y="1565" fill="#e7e1ec" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="250" text-anchor="start" letter-spacing="0">válidas.</text>
 <text x="72" y="1761" fill="#d0b77d" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="800" text-anchor="start" letter-spacing="1">✦  PUNTOS DE CONTROL</text>
 <rect x="64" y="1790" width="432" height="106" rx="18" fill="#25212a" stroke="#393540"/>
 <circle cx="94" cy="1824" r="7" fill="#9f8cc7"/>
