@@ -154,9 +154,41 @@ a { color: inherit; text-decoration: none; }
 }
 
 .group > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
   padding: 17px;
   font-weight: 750;
   cursor: pointer;
+}
+
+.group-title {
+  line-height: 1.45;
+}
+
+.group.activity {
+  border-color: #9c82f655;
+  background: #9c82f60a;
+}
+
+.group.activity > summary {
+  background: #9c82f60a;
+}
+
+.group.module > summary {
+  padding: 14px 16px;
+  font-weight: 650;
+}
+
+.groups.nested {
+  margin: 0;
+  padding: 12px 14px 14px;
+  gap: 9px;
+}
+
+.group-count {
+  flex: 0 0 auto;
 }
 
 .group[open] > summary {
@@ -330,7 +362,7 @@ const weeks = [
   {n:12, desc:"27 infografías sobre citas médicas y operaciones de listas doblemente enlazadas."},
   {n:13, desc:"20 infografías: listas circulares dobles y sus operaciones."},
   {n:14, desc:"77 infografías: árboles binarios, búsquedas, recorridos y reportes."},
-  {n:15, desc:"Sin infografías registradas todavía en esta semana."},
+  {n:15, desc:"4 infografías: fundamentos del TDA grafo, representaciones, operaciones, conectividad y recorridos BFS/DFS."},
   {n:16, desc:"Sin infografías registradas todavía en esta semana."}
 ];
 
@@ -375,9 +407,14 @@ async function findWeekFiles(n) {
   const entry = manifest[String(n)];
   if (!entry) return null;
   const asFile = path => ({ type: "file", name: path.split("/").pop(), path });
+  const normalizeGroup = group => ({
+    name: group.name,
+    files: (group.files || []).map(asFile),
+    groups: (group.groups || []).map(normalizeGroup)
+  });
   return {
     files: entry.files.map(asFile),
-    groups: entry.groups.map(group => ({ name: group.name, files: group.files.map(asFile) }))
+    groups: entry.groups.map(normalizeGroup)
   };
 }
 
@@ -396,6 +433,38 @@ function addImageCard(gallery, file) {
   card.appendChild(img);
   card.appendChild(make("div", "cap", file.name));
   gallery.appendChild(card);
+}
+
+function createImageGroup(groupData, weekNumber, depth = 0) {
+  const group = make("details", `group ${depth === 0 ? "activity" : "module"}`);
+  const summary = document.createElement("summary");
+  const label = weekNumber === 6
+    ? (titles6[groupData.name] || groupData.name.replace(/[-_]/g, " "))
+    : groupData.name.replace(/[-_]/g, " ");
+  summary.appendChild(make("span", "group-title", label));
+
+  const count = groupData.groups.length
+    ? `${groupData.groups.length} módulos`
+    : `${groupData.files.length} infografías`;
+  summary.appendChild(make("span", "pill group-count", count));
+  group.appendChild(summary);
+
+  if (groupData.groups.length) {
+    const nested = make("div", "groups nested");
+    groupData.groups.forEach(child => nested.appendChild(createImageGroup(child, weekNumber, depth + 1)));
+    group.appendChild(nested);
+    return group;
+  }
+
+  const gallery = make("div", "gallery");
+  group.appendChild(gallery);
+  group.addEventListener("toggle", () => {
+    if (!group.open || group.dataset.loaded) return;
+    group.dataset.loaded = "true";
+    groupData.files.forEach(file => addImageCard(gallery, file));
+    if (!groupData.files.length) gallery.appendChild(make("div", "empty", "No hay imágenes en esta sección."));
+  });
+  return group;
 }
 
 function createWeek(w) {
@@ -450,22 +519,7 @@ async function loadWeek(w, inside) {
     }
     if (result.groups.length) {
       const groups = make("div", "groups");
-      result.groups.forEach(groupData => {
-        const group = make("details", "group");
-        const label = w.n === 6
-          ? (titles6[groupData.name] || groupData.name.replace(/[-_]/g, " "))
-          : groupData.name.replace(/[-_]/g, " ");
-        group.appendChild(make("summary", "", label));
-        const gallery = make("div", "gallery");
-        group.appendChild(gallery);
-        group.addEventListener("toggle", () => {
-          if (!group.open || group.dataset.loaded) return;
-          group.dataset.loaded = "true";
-          groupData.files.forEach(file => addImageCard(gallery, file));
-          if (!groupData.files.length) gallery.appendChild(make("div", "empty", "No hay imágenes en esta sección."));
-        });
-        groups.appendChild(group);
-      });
+      result.groups.forEach(groupData => groups.appendChild(createImageGroup(groupData, w.n)));
       inside.appendChild(groups);
     }
     if (!result.files.length && !result.groups.length) {

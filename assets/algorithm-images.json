@@ -392,114 +392,219 @@
     "groups": []
   },
   "13": {
-    "files": [
-      "trabajos/algoritmos-referencias/semana-13/infografia-01-metodo-01-insertar-alumno-al-inicio.svg",
-      "trabajos/algoritmos-referencias/semana-13/infografia-02-metodo-11-eliminar-alumno-por-posicion.svg",
-      "trabajos/algoritmos-referencias/semana-13/infografia-03-metodo-20-mostrar-alumnos-desaprobados.svg",
-      "trabajos/algoritmos-referencias/semana-13/infografia-04-metodo-02-insertar-alumno-al-final.svg",
-      "trabajos/algoritmos-referencias/semana-13/infografia-05-metodo-12-eliminar-alumno-por-codigo.svg",
-      "trabajos/algoritmos-referencias/semana-13/infografia-06-metodo-14-intercambiar-alumnos.svg",
-      "trabajos/algoritmos-referencias/semana-13/infografia-07-metodo-03-insertar-alumno-por-posicion.svg",
-      "trabajos/algoritmos-referencias/semana-13/infografia-08-metodo-13-ordenar-alumnos-por-promedio.svg",
-      "trabajos/algoritmos-referencias/semana-13/infografia-09-metodo-04-insertar-despues-de-un-alumno.svg",
-      "trabajos/algoritmos-referencias/semana-13/infografia-10-metodo-05-mostrar-alumnos-de-izquierda-a-derecha.svg",
-      "trabajos/algoritmos-referencias/semana-13/infografia-11-metodo-15-modificar-alumno.svg",
-      "trabajos/algoritmos-referencias/semana-13/infografia-12-metodo-06-mostrar-alumnos-de-derecha-a-izquierda.svg",
-      "trabajos/algoritmos-referencias/semana-13/infografia-13-metodo-16-mostrar-tamano-de-la-lista.svg",
-      "trabajos/algoritmos-referencias/semana-13/infografia-14-metodo-07-buscar-alumno-por-codigo.svg",
-      "trabajos/algoritmos-referencias/semana-13/infografia-15-metodo-17-verificar-si-la-lista-esta-vacia.svg",
-      "trabajos/algoritmos-referencias/semana-13/infografia-16-metodo-08-buscar-alumno-por-posicion.svg",
-      "trabajos/algoritmos-referencias/semana-13/infografia-17-metodo-18-hallar-promedio-general.svg",
-      "trabajos/algoritmos-referencias/semana-13/infografia-18-metodo-09-eliminar-alumno-al-inicio.svg",
-      "trabajos/algoritmos-referencias/semana-13/infografia-19-metodo-10-eliminar-alumno-al-final.svg",
-      "trabajos/algoritmos-referencias/semana-13/infografia-20-metodo-19-mostrar-alumnos-aprobados.svg"
-    ],
-    "groups": []
+    "files": [],
+    "groups": [
+      {
+        "name": "Actividad 1 · Lista circular doble de alumnos",
+        "groups": [
+          {
+            "name": "Módulo 1 · Inserción de alumnos (métodos 01–04)",
+            "files": [
+              "trabajos/algoritmos-referencias/semana-13/infografia-01-metodo-01-insertar-alumno-al-inicio.svg",
+              "trabajos/algoritmos-referencias/semana-13/infografia-04-metodo-02-insertar-alumno-al-final.svg",
+              "trabajos/algoritmos-referencias/semana-13/infografia-07-metodo-03-insertar-alumno-por-posicion.svg",
+              "trabajos/algoritmos-referencias/semana-13/infografia-09-metodo-04-insertar-despues-de-un-alumno.svg"
+            ]
+          },
+          {
+            "name": "Módulo 2 · Recorridos y búsquedas (métodos 05–08)",
+            "files": [
+              "trabajos/algoritmos-referencias/semana-13/infografia-10-metodo-05-mostrar-alumnos-de-izquierda-a-derecha.svg",
+              "trabajos/algoritmos-referencias/semana-13/infografia-12-metodo-06-mostrar-alumnos-de-derecha-a-izquierda.svg",
+              "trabajos/algoritmos-referencias/semana-13/infografia-14-metodo-07-buscar-alumno-por-codigo.svg",
+              "trabajos/algoritmos-referencias/semana-13/infografia-16-metodo-08-buscar-alumno-por-posicion.svg"
+            ]
+          },
+          {
+            "name": "Módulo 3 · Eliminaciones (métodos 09–12)",
+            "files": [
+              "trabajos/algoritmos-referencias/semana-13/infografia-18-metodo-09-eliminar-alumno-al-inicio.svg",
+              "trabajos/algoritmos-referencias/semana-13/infografia-19-metodo-10-eliminar-alumno-al-final.svg",
+              "trabajos/algoritmos-referencias/semana-13/infografia-02-metodo-11-eliminar-alumno-por-posicion.svg",
+              "trabajos/algoritmos-referencias/semana-13/infografia-05-metodo-12-eliminar-alumno-por-codigo.svg"
+            ]
+          },
+          {
+            "name": "Módulo 4 · Ordenamiento y actualización (métodos 13–15)",
+            "files": [
+              "trabajos/algoritmos-referencias/semana-13/infografia-08-metodo-13-ordenar-alumnos-por-promedio.svg",
+              "trabajos/algoritmos-referencias/semana-13/infografia-06-metodo-14-intercambiar-alumnos.svg",
+              "trabajos/algoritmos-referencias/semana-13/infografia-11-metodo-15-modificar-alumno.svg"
+            ]
+          },
+          {
+            "name": "Módulo 5 · Tamaño, validación y reportes (métodos 16–20)",
+            "files": [
+              "trabajos/algoritmos-referencias/semana-13/infografia-13-metodo-16-mostrar-tamano-de-la-lista.svg",
+              "trabajos/algoritmos-referencias/semana-13/infografia-15-metodo-17-verificar-si-la-lista-esta-vacia.svg",
+              "trabajos/algoritmos-referencias/semana-13/infografia-17-metodo-18-hallar-promedio-general.svg",
+              "trabajos/algoritmos-referencias/semana-13/infografia-20-metodo-19-mostrar-alumnos-aprobados.svg",
+              "trabajos/algoritmos-referencias/semana-13/infografia-03-metodo-20-mostrar-alumnos-desaprobados.svg"
+            ]
+          }
+        ]
+      }
+    ]
   },
   "14": {
-    "files": [
-      "trabajos/algoritmos-referencias/semana-14/infografia-01-metodo-07-calcular-cantidad-de-nodos.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-02-metodo-08-buscar-elemento-en-el-arbol.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-03-metodo-08-cambiar-estado-procesal.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-04-metodo-07-calcular-profundidad-del-arbol.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-05-metodo-04-camino-de-busqueda.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-06-metodo-09-recorrido-postorden.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-07-metodo-14-valor-total-del-inventario.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-08-metodo-03-camino-de-busqueda.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-09-metodo-09-recorrido-inorden.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-10-metodo-01-insertar-nodo-recursivamente.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-11-metodo-01-insertar-elementos-en-el-arbol.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-12-metodo-02-insertar-desde-la-raiz.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-13-metodo-02-metodo-de-ingreso.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-14-metodo-08-buscar-un-elemento.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-15-metodo-05-eliminar-producto.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-16-metodo-10-obtener-producto-minimo.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-17-metodo-15-contar-productos-por-categoria.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-18-metodo-04-buscar-por-dni-o-ruc.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-19-metodo-06-eliminar-expediente.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-20-metodo-10-recorrido-preorden.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-21-metodo-13-obtener-expediente-minimo.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-22-metodo-03-recorrido-preorden.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-23-metodo-03-recorrido-inorden.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-24-metodo-04-recorrido-inorden.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-25-metodo-04-recorrido-preorden.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-26-metodo-01-actualizar-producto.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-27-metodo-06-identificar-caso-de-eliminacion.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-28-metodo-11-obtener-producto-maximo.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-29-metodo-05-actualizar-expediente.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-30-metodo-11-recorrido-postorden.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-31-metodo-05-recorrido-postorden.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-32-metodo-05-recorrido-postorden.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-33-metodo-02-insertar-producto.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-34-metodo-07-recorrido-inorden.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-35-metodo-12-reporte-ascendente-de-productos.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-36-metodo-01-insertar-expediente.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-37-metodo-07-contar-expedientes.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-38-metodo-12-reporte-ascendente.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-39-metodo-14-eliminar-expediente-por-codigo.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-40-metodo-15-calcular-total-de-expedientes.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-41-metodo-16-contar-nodos-del-arbol.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-42-metodo-06-calcular-altura-del-arbol.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-43-metodo-06-contar-nodos-del-arbol.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-44-metodo-03-buscar-producto.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-45-metodo-08-recorrido-preorden.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-46-metodo-13-productos-con-stock-bajo.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-47-metodo-02-buscar-expediente-por-codigo.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-48-metodo-17-conteo-de-expedientes-registrados.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-49-metodo-18-listar-expedientes-por-abogado.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-50-metodo-19-contar-expedientes-por-estado.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-51-metodo-20-listar-expedientes-por-ano.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-52-metodo-21-buscar-expedientes-por-cliente.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-53-metodo-22-obtener-cantidad-de-expedientes.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-54-metodo-23-calcular-altura-del-arbol.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-55-metodo-01-insertar-expediente.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-56-metodo-02-buscar-expediente-por-codigo.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-57-metodo-03-camino-de-busqueda.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-58-metodo-04-buscar-por-dni-o-ruc.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-59-metodo-05-actualizar-expediente.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-60-metodo-06-eliminar-expediente.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-61-metodo-07-prueba-y-resultados.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-62-metodo-08-cambiar-estado-procesal.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-63-metodo-10-recorrido-preorden.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-64-metodo-12-reporte-ascendente.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-65-metodo-09-recorrido-inorden.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-66-metodo-11-recorrido-postorden.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-67-metodo-13-obtener-expediente-minimo.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-68-metodo-14-obtener-expediente-maximo.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-69-metodo-15-buscar-expedientes-por-rango.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-70-metodo-16-listar-audiencias-proximas.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-71-metodo-17-buscar-expedientes-por-estado.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-72-metodo-18-listar-expedientes-por-abogado.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-73-metodo-19-contar-expedientes-por-estado.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-74-metodo-20-reporte-por-tipo-de-proceso.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-75-metodo-21-buscar-expedientes-por-cliente.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-76-metodo-22-obtener-cantidad-de-expedientes.svg",
-      "trabajos/algoritmos-referencias/semana-14/infografia-77-metodo-23-calcular-altura-del-arbol.svg"
-    ],
-    "groups": []
+    "files": [],
+    "groups": [
+      {
+        "name": "Actividad 1 · TDA árbol binario de búsqueda",
+        "groups": [
+          {
+            "name": "Módulo 1 · Inserción y construcción del árbol",
+            "files": [
+              "trabajos/algoritmos-referencias/semana-14/infografia-10-metodo-01-insertar-nodo-recursivamente.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-11-metodo-01-insertar-elementos-en-el-arbol.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-12-metodo-02-insertar-desde-la-raiz.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-13-metodo-02-metodo-de-ingreso.svg"
+            ]
+          },
+          {
+            "name": "Módulo 2 · Caminos y búsquedas",
+            "files": [
+              "trabajos/algoritmos-referencias/semana-14/infografia-08-metodo-03-camino-de-busqueda.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-22-metodo-03-recorrido-preorden.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-23-metodo-03-recorrido-inorden.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-57-metodo-03-camino-de-busqueda.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-05-metodo-04-camino-de-busqueda.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-24-metodo-04-recorrido-inorden.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-25-metodo-04-recorrido-preorden.svg"
+            ]
+          },
+          {
+            "name": "Módulo 3 · Actualización y eliminación",
+            "files": [
+              "trabajos/algoritmos-referencias/semana-14/infografia-31-metodo-05-recorrido-postorden.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-32-metodo-05-recorrido-postorden.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-27-metodo-06-identificar-caso-de-eliminacion.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-42-metodo-06-calcular-altura-del-arbol.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-43-metodo-06-contar-nodos-del-arbol.svg"
+            ]
+          },
+          {
+            "name": "Módulo 4 · Recorridos, métricas y validación",
+            "files": [
+              "trabajos/algoritmos-referencias/semana-14/infografia-01-metodo-07-calcular-cantidad-de-nodos.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-04-metodo-07-calcular-profundidad-del-arbol.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-34-metodo-07-recorrido-inorden.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-61-metodo-07-prueba-y-resultados.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-02-metodo-08-buscar-elemento-en-el-arbol.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-14-metodo-08-buscar-un-elemento.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-45-metodo-08-recorrido-preorden.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-06-metodo-09-recorrido-postorden.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-09-metodo-09-recorrido-inorden.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-65-metodo-09-recorrido-inorden.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-20-metodo-10-recorrido-preorden.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-63-metodo-10-recorrido-preorden.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-30-metodo-11-recorrido-postorden.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-66-metodo-11-recorrido-postorden.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-38-metodo-12-reporte-ascendente.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-64-metodo-12-reporte-ascendente.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-41-metodo-16-contar-nodos-del-arbol.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-54-metodo-23-calcular-altura-del-arbol.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-77-metodo-23-calcular-altura-del-arbol.svg"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Actividad 2 · Aplicación de inventario de productos",
+        "groups": [
+          {
+            "name": "Módulo 1 · Registrar, actualizar y eliminar",
+            "files": [
+              "trabajos/algoritmos-referencias/semana-14/infografia-26-metodo-01-actualizar-producto.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-33-metodo-02-insertar-producto.svg"
+            ]
+          },
+          {
+            "name": "Módulo 2 · Buscar y consultar extremos",
+            "files": [
+              "trabajos/algoritmos-referencias/semana-14/infografia-44-metodo-03-buscar-producto.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-15-metodo-05-eliminar-producto.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-16-metodo-10-obtener-producto-minimo.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-28-metodo-11-obtener-producto-maximo.svg"
+            ]
+          },
+          {
+            "name": "Módulo 3 · Reportes y métricas del inventario",
+            "files": [
+              "trabajos/algoritmos-referencias/semana-14/infografia-35-metodo-12-reporte-ascendente-de-productos.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-46-metodo-13-productos-con-stock-bajo.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-07-metodo-14-valor-total-del-inventario.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-17-metodo-15-contar-productos-por-categoria.svg"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Actividad 3 · Aplicación de gestión de expedientes",
+        "groups": [
+          {
+            "name": "Módulo 1 · Registrar, buscar y actualizar",
+            "files": [
+              "trabajos/algoritmos-referencias/semana-14/infografia-36-metodo-01-insertar-expediente.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-55-metodo-01-insertar-expediente.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-47-metodo-02-buscar-expediente-por-codigo.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-56-metodo-02-buscar-expediente-por-codigo.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-18-metodo-04-buscar-por-dni-o-ruc.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-58-metodo-04-buscar-por-dni-o-ruc.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-29-metodo-05-actualizar-expediente.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-59-metodo-05-actualizar-expediente.svg"
+            ]
+          },
+          {
+            "name": "Módulo 2 · Eliminación, estado y recorridos",
+            "files": [
+              "trabajos/algoritmos-referencias/semana-14/infografia-19-metodo-06-eliminar-expediente.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-60-metodo-06-eliminar-expediente.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-37-metodo-07-contar-expedientes.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-03-metodo-08-cambiar-estado-procesal.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-62-metodo-08-cambiar-estado-procesal.svg"
+            ]
+          },
+          {
+            "name": "Módulo 3 · Mínimos, máximos y reportes",
+            "files": [
+              "trabajos/algoritmos-referencias/semana-14/infografia-21-metodo-13-obtener-expediente-minimo.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-67-metodo-13-obtener-expediente-minimo.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-39-metodo-14-eliminar-expediente-por-codigo.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-68-metodo-14-obtener-expediente-maximo.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-40-metodo-15-calcular-total-de-expedientes.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-69-metodo-15-buscar-expedientes-por-rango.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-70-metodo-16-listar-audiencias-proximas.svg"
+            ]
+          },
+          {
+            "name": "Módulo 4 · Consultas y estadísticas",
+            "files": [
+              "trabajos/algoritmos-referencias/semana-14/infografia-48-metodo-17-conteo-de-expedientes-registrados.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-71-metodo-17-buscar-expedientes-por-estado.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-49-metodo-18-listar-expedientes-por-abogado.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-72-metodo-18-listar-expedientes-por-abogado.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-50-metodo-19-contar-expedientes-por-estado.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-73-metodo-19-contar-expedientes-por-estado.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-51-metodo-20-listar-expedientes-por-ano.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-74-metodo-20-reporte-por-tipo-de-proceso.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-52-metodo-21-buscar-expedientes-por-cliente.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-75-metodo-21-buscar-expedientes-por-cliente.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-53-metodo-22-obtener-cantidad-de-expedientes.svg",
+              "trabajos/algoritmos-referencias/semana-14/infografia-76-metodo-22-obtener-cantidad-de-expedientes.svg"
+            ]
+          }
+        ]
+      }
+    ]
   },
   "15": {
-    "files": [],
+    "files": [
+      "trabajos/algoritmos-referencias/semana-15/infografia-01-fundamentos-de-grafos.svg",
+      "trabajos/algoritmos-referencias/semana-15/infografia-02-representacion-de-grafos.svg",
+      "trabajos/algoritmos-referencias/semana-15/infografia-03-operaciones-de-grafos.svg",
+      "trabajos/algoritmos-referencias/semana-15/infografia-04-conectividad-y-recorridos.svg"
+    ],
     "groups": []
   },
   "16": {
