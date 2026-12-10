@@ -66,7 +66,8 @@ public class SecurityConfig {
             JwtFilter jwt,
             DaoAuthenticationProvider provider,
             ObjectProvider<ClientRegistrationRepository> oauthClients,
-            OAuthLoginSuccessHandler oauthSuccess) throws Exception {
+            OAuthLoginSuccessHandler oauthSuccess,
+            @Value("${app.frontend-return-url:${app.cors.allowed-origin}/}") String frontendReturnUrl) throws Exception {
         http.csrf(csrf -> csrf.disable())
                 .cors(Customizer.withDefaults())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
@@ -81,11 +82,10 @@ public class SecurityConfig {
                 .addFilterBefore(jwt, UsernamePasswordAuthenticationFilter.class);
 
         if (oauthClients.getIfAvailable() != null) {
-            String safeFrontend = origin.replaceAll("/+$", "");
             http.oauth2Login(login -> login
                     .successHandler(oauthSuccess)
                     .failureHandler((request, response, exception) ->
-                            response.sendRedirect(safeFrontend + "/?oauth=failed")));
+                            response.sendRedirect(frontendReturnUrl.replaceAll("/+$", "") + "?oauth=failed")));
         }
         return http.build();
     }

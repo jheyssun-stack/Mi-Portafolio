@@ -43,7 +43,7 @@ class SocialAuthController {
         ResponseCookie expired = ResponseCookie.from("jheyvx_token", "")
                 .httpOnly(true)
                 .secure(request.isSecure())
-                .sameSite("Strict")
+                .sameSite(request.isSecure() ? "None" : "Lax")
                 .path("/")
                 .maxAge(Duration.ZERO)
                 .build();

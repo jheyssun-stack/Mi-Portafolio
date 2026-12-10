@@ -1,5 +1,5 @@
 server:
-  port: ${SERVER_PORT:8080}
+  port: ${SERVER_PORT:${PORT:8080}}
   forward-headers-strategy: framework
 spring:
   datasource:
@@ -17,9 +17,10 @@ app:
     expiration-minutes: ${JWT_EXPIRATION_MINUTES:240}
   cors:
     allowed-origin: ${FRONTEND_ORIGIN:http://localhost:5173}
+  frontend-return-url: ${FRONTEND_RETURN_URL:${FRONTEND_ORIGIN:http://localhost:5173}/}
   admin:
-    email: ${ADMIN_EMAIL:admin@jheyvx.edu}
-    password: ${ADMIN_PASSWORD:JheyvxDemo2026!}
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
 ---
 spring:
   config.activate.on-profile: test

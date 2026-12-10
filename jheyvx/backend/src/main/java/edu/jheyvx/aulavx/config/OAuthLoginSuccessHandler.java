@@ -22,20 +22,23 @@ public class OAuthLoginSuccessHandler implements AuthenticationSuccessHandler {
     private final Users users;
     private final StudentAccountService accounts;
     private final JwtService jwt;
-    private final String frontendOrigin;
+    private final String frontendReturnUrl;
     private final long tokenMinutes;
+    private final String adminEmail;
 
     public OAuthLoginSuccessHandler(
             Users users,
             StudentAccountService accounts,
             JwtService jwt,
-            @Value("${app.cors.allowed-origin}") String frontendOrigin,
-            @Value("${app.jwt.expiration-minutes}") long tokenMinutes) {
+            @Value("${app.frontend-return-url:${app.cors.allowed-origin}/}") String frontendReturnUrl,
+            @Value("${app.jwt.expiration-minutes}") long tokenMinutes,
+            @Value("${app.admin.email:}") String adminEmail) {
         this.users = users;
         this.accounts = accounts;
         this.jwt = jwt;
-        this.frontendOrigin = frontendOrigin.replaceAll("/+$", "");
+        this.frontendReturnUrl = frontendReturnUrl.replaceAll("/+$", "");
         this.tokenMinutes = tokenMinutes;
+        this.adminEmail = adminEmail.trim().toLowerCase(Locale.ROOT);
     }
 
     @Override
@@ -54,7 +57,9 @@ public class OAuthLoginSuccessHandler implements AuthenticationSuccessHandler {
             fail(response);
             return;
         }
-        if ("google".equals(provider) && !Boolean.TRUE.equals(profile.getAttribute("email_verified"))) {
+        boolean verifiedGoogle = "google".equals(provider)
+                && Boolean.TRUE.equals(profile.getAttribute("email_verified"));
+        if ("google".equals(provider) && !verifiedGoogle) {
             fail(response);
             return;
         }
@@ -73,19 +78,40 @@ public class OAuthLoginSuccessHandler implements AuthenticationSuccessHandler {
             var linkedAccount = users.findByOauthProviderAndOauthSubject(provider, socialSubject);
             if (linkedAccount.isPresent()) {
                 user = linkedAccount.get();
-                if (user.role != AppUser.Role.STUDENT || !user.active) {
+                boolean ownerLogin = verifiedGoogle && email.equals(adminEmail)
+                        && user.role == AppUser.Role.ADMIN;
+                if (!user.active || !email.equals(user.email)
+                        || (user.role != AppUser.Role.STUDENT && !ownerLogin)) {
                     fail(response);
                     return;
                 }
             } else {
-                if (users.findByEmailIgnoreCase(email).isPresent()) {
-                    fail(response);
-                    return;
+                var existingAccount = users.findByEmailIgnoreCase(email);
+                if (existingAccount.isPresent()) {
+                    user = existingAccount.get();
+                    boolean ownerLogin = verifiedGoogle && email.equals(adminEmail)
+                            && user.role == AppUser.Role.ADMIN;
+                    boolean verifiedStudentLink = verifiedGoogle && user.role == AppUser.Role.STUDENT;
+                    if (!user.active || (!ownerLogin && !verifiedStudentLink)
+                            || (user.oauthProvider != null && !user.oauthProvider.isBlank())) {
+                        fail(response);
+                        return;
+                    }
+                    user.oauthProvider = provider;
+                    user.oauthSubject = socialSubject;
+                    user = users.save(user);
+                } else {
+                    // The owner account is provisioned by the server, never by public signup.
+                    if (email.equals(adminEmail)) {
+                        fail(response);
+                        return;
+                    }
+                    String name = profile.getAttribute("name");
+                    String fullName = name == null || name.isBlank()
+                            ? email.substring(0, email.indexOf('@')) : name.trim();
+                    user = accounts.create(email, fullName, UUID.randomUUID().toString(),
+                            "Por asignar", provider, socialSubject);
                 }
-                String name = profile.getAttribute("name");
-                String fullName = name == null || name.isBlank() ? email.substring(0, email.indexOf('@')) : name.trim();
-                user = accounts.create(email, fullName, UUID.randomUUID().toString(),
-                        "Por asignar", provider, socialSubject);
             }
         } catch (RuntimeException exception) {
             fail(response);
@@ -96,15 +122,15 @@ public class OAuthLoginSuccessHandler implements AuthenticationSuccessHandler {
         ResponseCookie cookie = ResponseCookie.from("jheyvx_token", jwtValue)
                 .httpOnly(true)
                 .secure(request.isSecure())
-                .sameSite("Strict")
+                .sameSite(request.isSecure() ? "None" : "Lax")
                 .path("/")
                 .maxAge(Duration.ofMinutes(tokenMinutes))
                 .build();
         response.addHeader("Set-Cookie", cookie.toString());
-        response.sendRedirect(frontendOrigin + "/?oauth=success");
+        response.sendRedirect(frontendReturnUrl + "?oauth=success");
     }
 
     private void fail(HttpServletResponse response) throws IOException {
-        response.sendRedirect(frontendOrigin + "/?oauth=failed");
+        response.sendRedirect(frontendReturnUrl + "?oauth=failed");
     }
 }

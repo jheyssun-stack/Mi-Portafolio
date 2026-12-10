@@ -2,37 +2,59 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080b0e">
-  <meta name="description" content="JHEYVX AulaVX: una experiencia académica para aprender, practicar y avanzar.">
-  <title>JHEYVX AulaVX · Aprende y avanza</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b0912">
+  <meta name="description" content="JHEYVX Academy: explora cursos, rutas prácticas y recursos de aprendizaje digital.">
+  <title>JHEYVX Academy · Aprende, crea y avanza</title>
   <link rel="icon" href="assets/jheyvx-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/portal.css">
+  <link rel="stylesheet" href="assets/courses.css">
+  <link rel="stylesheet" href="assets/academy-home.css">
 </head>
-<body class="home-page">
-  <div class="backdrop" aria-hidden="true"><div class="backdrop-grid"></div><div class="backdrop-glow glow-one"></div><div class="backdrop-glow glow-two"></div><div class="backdrop-line"></div></div>
-  <header class="topbar">
-    <a class="brand" href="index.html" aria-label="JHEYVX, inicio"><span class="brand-symbol">J<span>V</span></span><span class="brand-name">JHEYVX<small>AULA VIRTUAL</small></span></a>
-    <nav class="main-nav" aria-label="Navegación principal"><a class="nav-current" href="index.html">Inicio</a><a href="cursos.html">Cursos</a><a href="docs/semanas.html">Proyecto</a></nav>
-    <a class="top-login" href="acceso.html">Iniciar sesión <span>↗</span></a>
-    <button class="nav-menu" aria-label="Abrir navegación" aria-expanded="false">☰</button>
+<body class="academy-home">
+  <div class="backdrop" aria-hidden="true"><div class="backdrop-grid"></div><div class="backdrop-glow glow-one"></div><div class="backdrop-glow glow-two"></div></div>
+  <header class="topbar academy-header">
+    <a class="brand" href="index.html" aria-label="JHEYVX Academy, inicio"><span class="brand-symbol">J<span>V</span></span><span class="brand-name">JHEYVX<small>ACADEMY</small></span></a>
+    <nav class="main-nav" aria-label="Navegación principal"><a class="nav-current" href="index.html">Inicio</a><a href="cursos.html">Cursos</a><a href="#como-funciona">Cómo funciona</a><a href="docs/semanas.html">Proyecto</a></nav>
+    <a class="top-login" href="acceso.html">Entrar al aula <span>↗</span></a>
+    <button class="nav-menu" type="button" aria-label="Abrir navegación" aria-expanded="false">☰</button>
   </header>
-  <main class="hero-wrap">
-    <section class="hero-copy" aria-labelledby="hero-title">
-      <p class="eyebrow"><span></span> APRENDIZAJE DIGITAL · PERÚ</p>
-      <h1 id="hero-title">Tu siguiente<br>logro <em>empieza aquí.</em></h1>
-      <p class="hero-intro">Aprende a tu ritmo con cursos claros, práctica guiada y un espacio pensado para convertir tus ideas en habilidades.</p>
-      <div class="hero-buttons"><a class="button button-primary" href="acceso.html">Entrar al aula virtual <span>↗</span></a><a class="button button-outline" href="cursos.html">Explorar cursos <span>→</span></a></div>
-      <div class="hero-proof"><span class="proof-mark">✳</span><span><b>Aprende haciendo</b><small>Clases · prácticas · progreso</small></span><i></i><span class="proof-caption">UNA IDEA DE<br><b>JHEYSSUN VARGAS</b></span></div>
+
+  <main>
+    <section class="academy-hero" aria-roledescription="carrusel" aria-label="Presentación de JHEYVX Academy">
+      <div class="hero-slides">
+        <article class="hero-slide hero-slide--violet is-active" data-hero-slide aria-hidden="false">
+          <div class="hero-copy"><p class="eyebrow"><span></span> APRENDE · PRACTICA · CRECE</p><h1>Desarrolla tus habilidades <em>y construye tu futuro.</em></h1><p class="hero-intro">Cursos prácticos de tecnología, programación y desarrollo web. Explora el temario, aprende a tu ritmo y avanza con una ruta clara.</p><div class="hero-buttons"><a class="button button-primary" href="cursos.html">Explorar cursos <span>↗</span></a><a class="button button-outline" href="#como-funciona">¿Cómo funciona? <span>→</span></a></div></div>
+          <div class="hero-art hero-art--academy" aria-hidden="true"><div class="academy-orbit orbit-one"></div><div class="academy-orbit orbit-two"></div><div class="academy-glass"><span class="glass-label">JHEYVX · LEARNING PATH</span><b>idea<span>→</span>código</b><div class="glass-code"><i>01</i> aprender() <span>{</span><br><i>02</i> construir(<em>proyecto</em>)<br><i>03</i> avanzar();</div><small>UNA HABILIDAD A LA VEZ</small></div><span class="orbit-note">LEARN / BUILD / GROW</span></div>
+        </article>
+        <article class="hero-slide hero-slide--gold" data-hero-slide aria-hidden="true" inert>
+          <div class="hero-copy"><p class="eyebrow"><span></span> TECNOLOGÍA CON PROPÓSITO</p><h2>Aprende las herramientas <em>que convierten ideas en proyectos.</em></h2><p class="hero-intro">Empieza con fundamentos, practica con ejemplos y descubre cómo se conectan las piezas de una aplicación.</p><div class="hero-buttons"><a class="button button-primary" href="cursos.html?area=programacion">Ver rutas de aprendizaje <span>↗</span></a><a class="button button-outline" href="curso.html?curso=programacion">Conocer un curso <span>→</span></a></div></div>
+          <div class="hero-art hero-art--path" aria-hidden="true"><div class="path-node node-a">LÓGICA</div><div class="path-connector"></div><div class="path-node node-b">CÓDIGO</div><div class="path-connector"></div><div class="path-node node-c">PROYECTO</div><p>DEL CONCEPTO A LA PRÁCTICA</p></div>
+        </article>
+        <article class="hero-slide hero-slide--silver" data-hero-slide aria-hidden="true" inert>
+          <div class="hero-copy"><p class="eyebrow"><span></span> TU ESPACIO DE APRENDIZAJE</p><h2>Avanza paso a paso. <em>Conoce tu progreso.</em></h2><p class="hero-intro">La propuesta de aula organiza cursos, lecciones, prácticas y evaluaciones en un solo recorrido fácil de seguir.</p><div class="hero-buttons"><a class="button button-primary" href="acceso.html">Entrar al aula virtual <span>↗</span></a><a class="button button-outline" href="cursos.html">Elegir un curso <span>→</span></a></div></div>
+          <div class="hero-art hero-art--progress" aria-hidden="true"><div class="progress-card"><small>RUTA DE APRENDIZAJE</small><b>Fundamentos de programación</b><span>Tu avance de muestra</span><div><i></i></div><strong>68%</strong><ul><li>Conceptos básicos</li><li>Práctica guiada</li><li>Reto integrador</li></ul></div></div>
+        </article>
+      </div>
+      <button class="hero-arrow hero-prev" type="button" aria-label="Diapositiva anterior">←</button><button class="hero-arrow hero-next" type="button" aria-label="Diapositiva siguiente">→</button>
+      <div class="hero-dots" role="group" aria-label="Elegir diapositiva"><button type="button" class="is-active" aria-label="Diapositiva 1" aria-pressed="true"></button><button type="button" aria-label="Diapositiva 2" aria-pressed="false"></button><button type="button" aria-label="Diapositiva 3" aria-pressed="false"></button></div>
     </section>
-    <section class="hero-art" aria-label="Vista ilustrada de la plataforma AulaVX">
-      <div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div><div class="art-orbit orbit-c"></div>
-      <div class="art-sun"></div><div class="art-floor"></div>
-      <div class="art-window"><div class="window-top"><span><i></i><i></i><i></i></span><b>AULAVX / LEARNING SPACE</b><small>01 — 04</small></div><div class="window-content"><div class="window-side"><b>JV</b><i></i><i></i><i></i><i></i></div><div class="window-main"><div class="window-greeting"><small>BUEN DÍA, ESTUDIANTE</small><b>¿Qué aprenderás<br>hoy?</b><span>Continúa avanzando en tu ruta.</span></div><div class="window-course"><div class="course-thumb">{<br><span>_</span>}</div><div><small>CURSO DESTACADO · 01</small><b>Fundamentos de<br>programación</b><span>Tu próxima habilidad comienza aquí.</span></div><i>↗</i></div><div class="window-progress"><span>PROGRESO DE APRENDIZAJE</span><b>68%</b><i><em></em></i></div></div></div></div>
-      <div class="art-label label-top"><span>01</span><b>Aprende<br>con propósito.</b></div><div class="art-label label-bottom"><span>✦</span><b>IDEAS IN MOTION</b><small>JHEYVX · 2026</small></div>
-    </section>
-    <div class="hero-footer"><span><i></i> UNA PLATAFORMA PARA CRECER</span><span>CURSOS · PRÁCTICA · COMUNIDAD</span><span>01 / 03</span></div>
+
+    <section class="academy-stats" aria-label="Resumen del proyecto"><div><b>03</b><span>Cursos de muestra</span></div><div><b>08</b><span>Módulos académicos</span></div><div><b>02</b><span>Modalidades de acceso</span></div><p>Proyecto de demostración · los datos no representan matrículas activas</p></section>
+
+    <section class="academy-section category-section" id="areas"><div class="section-heading"><div><p class="eyebrow"><span></span> EXPLORA POR ÁREA</p><h2>¿Qué te gustaría <em>aprender?</em></h2></div><a href="cursos.html">Ver todos los cursos <span>↗</span></a></div><div class="category-grid"><a href="cursos.html?area=programacion"><small>01 / CÓDIGO</small><b>Programación</b><span>Lógica · Java · algoritmos</span><i>↗</i></a><a href="cursos.html?area=bases"><small>02 / DATOS</small><b>Bases de datos</b><span>Modelo relacional · SQL</span><i>↗</i></a><a href="cursos.html?area=web"><small>03 / WEB</small><b>Desarrollo web</b><span>HTML · CSS · JavaScript</span><i>↗</i></a></div></section>
+
+    <section class="academy-section featured-section" id="cursos-destacados"><div class="section-heading"><div><p class="eyebrow"><span></span> RUTAS DESTACADAS · CATÁLOGO DE MUESTRA</p><h2>Empieza por una idea.<br><em>Termina con algo tuyo.</em></h2></div><a href="cursos.html">Explorar catálogo <span>↗</span></a></div>
+      <div class="course-grid" aria-label="Cursos destacados">
+        <article class="course-card" data-course-type="free"><a class="course-open" href="curso.html?curso=programacion"><div class="course-art art-code"><span class="art-kicker">01 / JAVA · SIS 101</span><b>{<i> }</i></b><span class="art-foot">LOGIC → CODE <i>↗</i></span><span class="course-badge badge-free">GRATUITO · DEMO</span></div><div class="course-body"><div class="course-meta"><span>PROGRAMACIÓN</span><span>INICIAL</span></div><h3>Fundamentos de programación</h3><p>Construye una base en lógica, algoritmos y Java mediante ejercicios claros.</p><div class="course-facts"><span>6 módulos</span><span>24 horas estimadas</span></div><div class="course-bottom"><b>Gratis · demo</b><span>Ver curso <i>↗</i></span></div></div></a></article>
+        <article class="course-card" data-course-type="free"><a class="course-open" href="curso.html?curso=web"><div class="course-art art-web"><span class="art-kicker">02 / WEB · SIS 221</span><b>&lt;VX<i>/&gt;</i></b><span class="art-foot">DESIGN → BUILD <i>↗</i></span><span class="course-badge badge-free">GRATUITO · DEMO</span></div><div class="course-body"><div class="course-meta"><span>DESARROLLO WEB</span><span>INICIAL</span></div><h3>Interfaces que conectan</h3><p>Diseña páginas adaptables con HTML y CSS e incorpora interacciones con JavaScript.</p><div class="course-facts"><span>5 módulos</span><span>20 horas estimadas</span></div><div class="course-bottom"><b>Gratis · demo</b><span>Ver curso <i>↗</i></span></div></div></a></article>
+        <article class="course-card" data-course-type="paid"><a class="course-open" href="curso.html?curso=bases"><div class="course-art art-data"><span class="art-kicker">03 / SQL · SIS 204</span><b>SELECT<br><i>* FROM</i></b><span class="art-foot">MODEL → QUERY <i>↗</i></span><span class="course-badge badge-paid">PAGO · DEMO</span></div><div class="course-body"><div class="course-meta"><span>BASES DE DATOS</span><span>INICIAL</span></div><h3>Base de datos I</h3><p>Organiza información, diseña relaciones y aprende a consultar datos con SQL.</p><div class="course-facts"><span>8 módulos</span><span>32 horas estimadas</span></div><div class="course-bottom"><b>Precio de muestra</b><span>Ver curso <i>↗</i></span></div></div></a></article>
+      </div><p class="catalog-disclaimer">Cursos, duración, precios y progreso son ejemplos editables. Esta web no procesa pagos ni guarda datos financieros.</p></section>
+
+    <section class="academy-section how-section" id="como-funciona"><div class="section-heading"><div><p class="eyebrow"><span></span> UNA RUTA CLARA</p><h2>Aprender también puede <em>sentirse simple.</em></h2></div><p>La estructura académica se inspira en la guía del Taller VII: aprender conceptos, practicar y construir una aplicación por etapas.</p></div><div class="how-grid"><article><small>01</small><b>Elige una ruta</b><p>Revisa el nivel, los requisitos y el temario antes de comenzar.</p></article><article><small>02</small><b>Aprende por módulos</b><p>Avanza desde el entorno y las bases hasta frontend y backend.</p></article><article><small>03</small><b>Practica y evalúa</b><p>Resuelve ejercicios y comprueba lo aprendido con evaluaciones.</p></article><article><small>04</small><b>Consulta tu progreso</b><p>El aula Full-Stack prevé seguimiento, certificados y funciones por rol.</p></article></div></section>
   </main>
+
+  <footer class="academy-footer"><a class="brand" href="index.html"><span class="brand-symbol">J<span>V</span></span><span class="brand-name">JHEYVX<small>ACADEMY</small></span></a><div><a href="cursos.html">Cursos</a><a href="acceso.html">Aula virtual</a><a href="docs/semanas.html">Proyecto académico</a></div><span>Diseñado por Jheyssun Breydi Vargas Taipe · Perú</span></footer>
   <script src="assets/portal.js" defer></script>
 </body>
 </html>
