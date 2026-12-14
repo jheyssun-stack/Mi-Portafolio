@@ -69,7 +69,7 @@ class LessonController {
     }
 
     @PostMapping("/courses/{id}/lessons")
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'TEACHER')")
     Lesson add(@PathVariable Long id, @Valid @RequestBody Input input) {
         courses.findById(id).orElseThrow();
         Lesson lesson=new Lesson();

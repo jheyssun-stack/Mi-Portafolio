@@ -22,7 +22,7 @@ export default function StudentLearningPage({ courses = [], enrollments = [], pa
       <div className="student-section-title"><div><small>RUTAS EN LAS QUE ESTÁS INSCRITO</small><h2>Mis clases</h2></div><b>{active.length} activas</b></div>
       {active.length ? <div className="student-course-grid my-classroom">{active.map((item) => <article className="student-course-card enrolled-card" key={item.id}>
         <small>{item.courseCode} · PERIODO {item.term}</small><h3>{item.courseName}</h3><span>● Matrícula activa</span>
-        <Lessons courseId={item.courseId}/>
+        <Lessons courseId={item.courseId} courseCode={item.courseCode} courseName={item.courseName}/>
       </article>)}</div> : <p className="student-empty">Todavía no tienes una clase activa. Inscríbete en una opción gratuita o solicita acceso a un curso pagado.</p>}
       {pending.length > 0 && <div className="student-pending"><b>{pending.length} solicitud{pending.length === 1 ? '' : 'es'} en revisión</b><span>El administrador debe aprobar el acceso después de revisar el pago fuera de la plataforma. Este sitio no cobra en línea.</span></div>}
     </section>

@@ -27,7 +27,7 @@ public class SeedData {
                 throw new IllegalStateException("Define en .env un JWT_SECRET aleatorio de al menos 32 caracteres.");
             }
             String ownerEmail = email.trim().toLowerCase(java.util.Locale.ROOT);
-            boolean hasAdminPassword = password != null && password.length() >= 16
+            boolean hasAdminPassword = password != null && password.length() >= 8
                     && !password.startsWith("CAMBIA_");
             String bootstrapPassword = hasAdminPassword ? password : java.util.UUID.randomUUID().toString();
             AppUser owner = users.findByEmailIgnoreCase(ownerEmail).orElseGet(() ->
@@ -40,12 +40,6 @@ public class SeedData {
                 owner.passwordHash = encoder.encode(bootstrapPassword);
             }
             users.save(owner);
-            for (AppUser account : users.findAll()) {
-                if (account.role == AppUser.Role.ADMIN && !account.id.equals(owner.id)) {
-                    account.active = false;
-                    users.save(account);
-                }
-            }
             if (courses.count() == 0) {
                 courses.save(course("SIS101", "Fundamentos de programación", "Algoritmos, lógica y primeros programas con Java.", 4));
                 courses.save(course("SIS204", "Base de datos I", "Diseño relacional, consultas SQL y buenas prácticas.", 4));

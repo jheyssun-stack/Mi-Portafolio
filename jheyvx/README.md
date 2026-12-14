@@ -6,10 +6,20 @@ Plataforma académica con React, API Spring Boot y MySQL. Para el requisito del 
 
 - El registro público crea cuentas de estudiante. No permite escoger el rol de administrador.
 - Los estudiantes pueden registrarse con correo y contraseña, Google o Facebook, cuando se configuren los proveedores OAuth.
-- La cuenta propietaria `jheyssun@gmail.com` inicia sesión con Google verificado. No se configura contraseña de administrador.
-- Las cuentas docentes se agregan desde el panel de administración.
+- La cuenta propietaria `jheyssun@gmail.com` inicia sesión con Google verificado y se mantiene protegida.
+- En `Cuentas y roles`, administración puede cambiar perfiles a estudiante, docente o administrador. Convertir a docente o administrador requiere asignar una contraseña nueva de al menos 16 caracteres.
+- Los administradores adicionales solo se crean mediante este panel; no existe registro público de administradores.
 - Los cursos gratuitos permiten solicitar matrícula desde el aula. Para cursos de pago, el administrador revisa manualmente la transferencia y habilita el acceso.
 - La página guarda instrucciones de pago; no procesa ni confirma pagos automáticamente.
+
+## Entrar por perfil
+
+- Administración: `administracion.html`; la cuenta propietaria `jheyssun@gmail.com` entra con Google. Los administradores asignados por el propietario pueden usar correo y contraseña.
+- Docente: `docente.html`; la cuenta la crea administración y se entrega el correo y contraseña por un canal privado.
+- Estudiante: `estudiante.html`; puede registrarse con correo y contraseña, Google o Facebook si el proveedor está habilitado.
+- `acceso.html` muestra la selección de perfil. Los permisos se verifican también en el servidor.
+
+Las clases tienen explicación, ejemplo de código, práctica y preguntas de autoevaluación. El avance de finalización se guarda en la cuenta; las preguntas de repaso no son notas oficiales.
 
 ## Despliegue en VPS
 

@@ -78,7 +78,7 @@ public class OAuthLoginSuccessHandler implements AuthenticationSuccessHandler {
             var linkedAccount = users.findByOauthProviderAndOauthSubject(provider, socialSubject);
             if (linkedAccount.isPresent()) {
                 user = linkedAccount.get();
-                boolean ownerLogin = verifiedGoogle && email.equals(adminEmail)
+                boolean ownerLogin = verifiedGoogle && email.equals(user.email)
                         && user.role == AppUser.Role.ADMIN;
                 if (!user.active || !email.equals(user.email)
                         || (user.role != AppUser.Role.STUDENT && !ownerLogin)) {
@@ -89,7 +89,7 @@ public class OAuthLoginSuccessHandler implements AuthenticationSuccessHandler {
                 var existingAccount = users.findByEmailIgnoreCase(email);
                 if (existingAccount.isPresent()) {
                     user = existingAccount.get();
-                    boolean ownerLogin = verifiedGoogle && email.equals(adminEmail)
+                    boolean ownerLogin = verifiedGoogle && email.equals(user.email)
                             && user.role == AppUser.Role.ADMIN;
                     boolean verifiedStudentLink = verifiedGoogle && user.role == AppUser.Role.STUDENT;
                     if (!user.active || (!ownerLogin && !verifiedStudentLink)

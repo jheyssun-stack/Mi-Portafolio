@@ -42,7 +42,7 @@ async function catalog(){
   c.topics.forEach((topic,i)=>{const row=el('article');row.append(el('b',String(i+1).padStart(2,'0')),el('span',topic));list.append(row)});
   if(!c.topics.length)list.append(el('p','El temario se publicará próximamente.'));
   detail.append(list,el('p',c.free?'Inscríbete gratis desde el aula virtual.':'Solicita acceso en el aula. El administrador confirma cada pago antes de habilitar el curso.'));
-  const links=el('div','','buttons');links.append(link('Entrar al aula ↗','frontend/dist/index.html?curso='+encodeURIComponent(c.code),'primary'),link('Crear cuenta','frontend/dist/index.html?registro=1&curso='+encodeURIComponent(c.code),'pill'));detail.append(links);return
+  const links=el('div','','buttons');links.append(link('Entrar al aula ↗','estudiante.html?curso='+encodeURIComponent(c.code),'primary'),link('Crear cuenta','estudiante.html?registro=1&curso='+encodeURIComponent(c.code),'pill'));detail.append(links);return
  }
  $('#catalog').innerHTML='<div class="eyebrow">BIBLIOTECA DE CURSOS</div><h1>Elige tu <em>próximo reto.</em></h1><div class="filters"><input type="search" aria-label="Buscar curso" placeholder="Buscar por tema o nombre"><select aria-label="Tipo de acceso"><option value="">Todos los cursos</option><option value="free">Gratuitos</option><option value="paid">De pago</option></select></div><div aria-live="polite" class="cards"></div>';
  const norm=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();

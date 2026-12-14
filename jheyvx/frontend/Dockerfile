@@ -9,7 +9,7 @@ COPY assets /app/assets
 RUN npm run build
 FROM nginx:stable-alpine
 COPY frontend/nginx.conf /etc/nginx/conf.d/default.conf
-COPY index.html acceso.html curso.html cursos.html /usr/share/nginx/html/
+COPY index.html acceso.html curso.html cursos.html administracion.html docente.html estudiante.html /usr/share/nginx/html/
 COPY assets/ /usr/share/nginx/html/assets/
 COPY --from=build /app/frontend/dist /usr/share/nginx/html/frontend/dist
 EXPOSE 80
