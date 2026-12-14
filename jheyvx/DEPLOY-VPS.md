@@ -1,45 +1,19 @@
-# Desplegar JHEYVX Academy en una VPS
+# JHEYVX Academy en una máquina virtual
 
-La carpeta usa Docker Compose para ejecutar la web, la API Spring Boot y MySQL. Caddy termina HTTPS y renueva los certificados. En la VPS los puertos de la base de datos y del API quedan dentro de la red privada de Docker.
+El despliegue usa Ubuntu 24.04, Docker Compose, MySQL 8.4, Java 17, Nginx y Caddy. Para una máquina de 2 GB se recomienda compilar en el equipo de desarrollo.
 
-## VPS gratuita sugerida
+## Desde el código fuente
 
-Oracle Cloud ofrece hasta 2 OCPU y 12 GB mensuales de Ampere A1 Always Free, suficiente para esta app pequeña. La capacidad puede faltar en algunas regiones y Oracle puede recuperar instancias que permanezcan inactivas. Para crear la cuenta solicita una tarjeta de crédito o débito válida para verificar identidad; puede aparecer una retención temporal. Oracle indica que no cobra mientras se usen únicamente recursos Always Free. Consulta sus [recursos gratuitos](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm) y [FAQ de facturación y verificación](https://www.oracle.com/cloud/free/faq/). Si no tienes una tarjeta válida, no hay que intentar evadir esa comprobación: necesitaremos otro VPS cuyo alta acepte tu método de registro.
+1. Asigna un nombre DNS al servidor. Permite HTTP y HTTPS. Para SSH usa una clave y limita el origen a la dirección del administrador. Mantén MySQL y la API en la red interna.
+2. En Ubuntu ejecuta `bash deploy-vps.sh tu.dominio` desde la carpeta del proyecto. Si falta .env, se crea con valores aleatorios y permisos de propietario. Revisa ADMIN_EMAIL antes de la primera ejecución. Para actualizar, conserva el mismo directorio y el mismo .env.
+3. En un servidor con memoria limitada compila en local. En backend ejecuta `mvn package` y copia el JAR generado a backend/app.jar en el servidor. En frontend ejecuta `npm ci` y `npm run build`. Incluye frontend/dist en el servidor. El script detecta los dos artefactos y usa docker-compose.prebuilt.yml.
+4. Comprueba `https://tu.dominio/api/catalog` y el registro en `/frontend/dist/index.html?registro=1`. Verifica con `sudo docker compose --profile vps ps`. Para los datos conserva el volumen mysql-data. Antes de actualizar haz una copia de seguridad de MySQL y guarda el .env fuera del repositorio.
+5. Si cambia la IP pública, actualiza el DNS, las tres referencias de dominio del archivo .env, el destino de los enlaces del portafolio y las credenciales de inicio social. Cuando se usa un subdominio que incluye la IP hay que cambiar también ese nombre. Un nombre de dominio propio es preferible para producción.
 
-1. Crea tu propia cuenta de Oracle Cloud con tus datos reales. Selecciona la región disponible más cercana y revisa que la forma de la instancia diga **Always Free Eligible**.
-2. En PowerShell crea una clave SSH con `ssh-keygen -t ed25519 -C jheyvx-vps`. Acepta la ruta sugerida y usa una frase de contraseña. Conserva el archivo privado `id_ed25519` en tu laptop; al panel de Oracle carga solo `id_ed25519.pub`. Nunca compartas la clave privada.
-3. Crea una instancia **VM.Standard.A1.Flex** con Ubuntu ARM y 1 OCPU / 6 GB. Configura una IP pública y conserva la llave SSH.
-4. En la red virtual de Oracle permite TCP 22 (solo desde tu IP, si puedes), TCP 80 y TCP 443. No abras 3306 ni 8080. Caddy necesita los puertos 80 y 443 accesibles desde Internet para HTTPS.
-5. Registra un subdominio gratuito, por ejemplo con DuckDNS, y apunta su registro A a la IP pública de la instancia. Espera a que el nombre resuelva antes de iniciar Caddy.
-6. Desde PowerShell conéctate usando `ssh -i "$env:USERPROFILE\.ssh\id_ed25519" ubuntu@IP_PUBLICA`. Sustituye `IP_PUBLICA` por la dirección que muestra Oracle. Instala Docker Engine y Compose Plugin con la [guía oficial de Docker para Ubuntu](https://docs.docker.com/engine/install/ubuntu/) y Git.
-7. En el servidor clona el repositorio privado/público que contiene la academia y entra a la carpeta `jheyvx`:
+## Acceso por proveedor
 
-   ```sh
-   git clone https://github.com/jheyssun-stack/Mi-Portafolio.git
-   cd Mi-Portafolio/jheyvx
-   cp .env.vps.example .env
-   nano .env
-   ```
+El acceso de estudiante por correo funciona sin servicios sociales. Para el administrador crea un cliente web en Google Cloud con retorno https://tu.dominio/login/oauth2/code/google. Define GOOGLE_CLIENT_ID y GOOGLE_CLIENT_SECRET en .env. La cuenta verificada debe coincidir con ADMIN_EMAIL. En Meta configura el retorno https://tu.dominio/login/oauth2/code/facebook y define FACEBOOK_CLIENT_ID y FACEBOOK_CLIENT_SECRET. Comprueba que META_GRAPH_VERSION sea válida para tu aplicación. Reinicia con el script del paso 2. No guardes secretos en el navegador, en Git ni en capturas.
 
-   Cambia `ACADEMY_DOMAIN`, `FRONTEND_ORIGIN` y `FRONTEND_RETURN_URL` por el subdominio que registraste. Sustituye las tres claves de ejemplo de MySQL y JWT por valores secretos largos. Deja `ADMIN_EMAIL=jheyssun@gmail.com`. No publiques ni envíes el `.env`.
-8. Inicia la app con `docker compose --profile vps up -d --build`. Caddy obtendrá el certificado HTTPS cuando el DNS ya apunte al servidor y los puertos 80/443 estén abiertos. Espera unos minutos y abre `https://TU-DOMINIO`.
+## Costos
 
-## Google y Facebook
-
-En Google Cloud Console y Meta for Developers crea las credenciales OAuth de JHEYVX Academy. En cada proveedor registra como URI de retorno `https://TU-DOMINIO/login/oauth2/code/google` o `https://TU-DOMINIO/login/oauth2/code/facebook`. Agrega los IDs y secretos únicamente al `.env` del servidor y aplica los cambios con `docker compose --profile vps up -d --force-recreate api`.
-
-La cuenta administradora permitida es `jheyssun@gmail.com` y debe iniciar con Google. Las altas por contraseña, Google y Facebook crean estudiantes. No hay opción pública para escoger rol de administrador.
-
-## Abrir el aula desde el portafolio
-
-Después de elegir el subdominio, cambia en `acceso.html` los enlaces para que **Crear cuenta** vaya a `https://TU-DOMINIO/?registro=1` y **Entrar** a `https://TU-DOMINIO/`; publica luego el portafolio. La web de la VPS sirve React y la API desde el mismo dominio, por lo que no depende de cookies entre sitios.
-
-Comandos útiles dentro de `jheyvx`:
-
-```sh
-docker compose --profile vps ps
-docker compose --profile vps logs -f api web caddy
-docker compose --profile vps up -d --build
-```
-
-Los datos de MySQL persisten en el volumen `mysql-data`. No ejecutes `docker compose down -v` si quieres conservarlos.
+Revisa el saldo y la fecha límite en la página de facturación de tu proveedor. Los recursos que siguen aprovisionados consumen crédito. Conserva una copia de la base antes de que termine la oferta. La plataforma no contrata servicios ni actualiza la suscripción.

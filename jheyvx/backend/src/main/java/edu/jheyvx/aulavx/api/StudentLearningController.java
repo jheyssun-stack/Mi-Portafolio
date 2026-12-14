@@ -70,7 +70,7 @@ class StudentLearningController {
     private Student studentFor(Authentication auth) {
         AppUser user = users.findByEmailIgnoreCase(auth.getName())
                 .orElseThrow(() -> new NoSuchElementException("Cuenta no encontrada."));
-        return students.findByEmailIgnoreCase(user.email)
+        return students.findByEmailIgnoreCase(user.email).filter(item -> item.active)
                 .orElseThrow(() -> new NoSuchElementException("No se encontró el perfil de estudiante."));
     }
 

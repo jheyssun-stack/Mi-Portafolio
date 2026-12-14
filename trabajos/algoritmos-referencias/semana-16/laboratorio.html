@@ -1,0 +1,49 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Laboratorio · Algoritmos visuales</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1050px;background:radial-gradient(ellipse at top right,#32215e,transparent 65%),#090a19;min-height:100vh;padding:5vh 5%;color:#f5f4ff;font:16px/1.55 system-ui}header,form,footer,nav,.hint{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}header,small,label{letter-spacing:1px;color:#c5b8f5;font-size:13px;font-weight:700}a{color:inherit}h1{font-size:clamp(36px,6vw,65px);line-height:1.05;letter-spacing:-.06em;margin:40px 0 22px}h1 span{color:#b79bff}input,button,select{border:1px solid #ffffff30;background:#19182e;color:white;font:600 16px system-ui;padding:13px 15px;border-radius:12px;max-width:100%}input,select{display:block;width:100%;margin-top:7px}button{cursor:pointer}button:hover{border-color:#b8a0ff}button:disabled{opacity:.45;cursor:auto}form{align-items:flex-end}label:nth-child(2){flex:1;min-width:190px}#target{width:110px}.primary{background:#794de5}main{background:#111126cc;border:1px solid #ffffff24;border-radius:22px;padding:24px;margin:24px 0;box-shadow:0 15px 45px #0003}#chart{display:flex;align-items:end;gap:2%;min-height:270px;padding-top:32px;margin:0 0 14px}#chart div{flex:1;text-align:center;color:#bbb6db;font:14px monospace}#chart b{display:block;background:linear-gradient(#ae94ff,#5430c2);box-shadow:inset 1px 2px 4px #fff4,5px 5px 0 #2b1956;border-radius:10px 10px 4px 4px;margin:7px auto 14px;max-width:96px}#chart .on b{background:linear-gradient(#fff1a7,#f18629)}#chart .done b{background:linear-gradient(#80efd7,#058777)}#chart strong{font-size:18px;color:white}#step{font-size:19px;min-height:58px;margin:20px 0 0}#tip{color:#cac6e6}#bad{color:#ffaaa3}progress{width:100%;accent-color:#9a87fc}nav{justify-content:center;margin:20px auto 4px}footer{margin-top:32px;color:#9893b9;font-size:14px}#lab{max-width:100%}@media(max-width:530px){main{padding:13px}#chart strong{font-size:13px}#chart div{font-size:11px}nav button{font-size:13px;padding:10px}}
+</style>
+<header><a href="../../algoritmos.html">← Algoritmos</a> UPLA &nbsp; / &nbsp; SEMANA 16</header>
+<h1>Algoritmos <span>en acción.</span></h1>
+<p id="tip">Usa entre 2 y 10 enteros de 0 a 99. Separa los valores con comas. El naranja marca las posiciones en revisión y el verde confirma el resultado.</p>
+<form id="lab"><label>Algoritmo<select id="algo"><option>Burbuja</option><option>Selección</option><option>Búsqueda lineal</option><option>Búsqueda binaria</option></select></label><label>Arreglo<input id="values" value="18, 15, 20, 17, 16" required maxlength="60"></label><label id="goal">Buscar<input id="target" type="number" min="0" max="99" value="17" required></label><button class="primary">Preparar</button></form><div role="alert" id="bad"></div>
+<main><div class="hint"><small id="index"></small><small id="cost"></small></div><div id="chart"></div><progress id="meter" aria-label="Progreso"></progress><div id="step" aria-live="polite"></div>
+<nav><button id="start">Reiniciar</button><button id="prev">← Anterior</button><button id="play" class="primary">Reproducir</button><button id="next">Siguiente →</button></nav></main>
+<footer>Jheyssun Breydi Vargas Taipe <a href="java-16.zip" download>Descargar Java y resultados ↓</a></footer>
+<script>
+const $=id=>document.getElementById(id)
+let frames=[],pos=0,timer
+function pause(){clearInterval(timer);timer=null;$('play').textContent='Reproducir'}
+function prepare(e){
+ e?.preventDefault();pause()
+ let a=$('values').value.split(',').map(v=>v.trim()),k=$('algo').selectedIndex,x=Number($('target').value)
+ $('goal').hidden=k<2;$('target').disabled=k<2
+ if(a.length<2||a.length>10||!a.every(v=>/^\d{1,2}$/.test(v))){$('bad').textContent='Revisa los datos. Ejemplo válido 8, 10, 2, 5.';return}
+ $('bad').textContent='';a=a.map(Number);frames=[];pos=0
+ $('cost').textContent=['Peor caso O(n²)','Tiempo O(n²)','Peor caso O(n)','Búsqueda O(log n) · orden previo aparte'][k]
+ function frame(msg,active=[],final=false){frames.push({a:[...a],msg,active,final})}
+ function swap(i,j){[a[i],a[j]]=[a[j],a[i]];frame('Intercambiamos las posiciones '+i+' y '+j+'.',[i,j])}
+ frame('Arreglo inicial. Los índices comienzan en cero.')
+ if(k===0){
+ for(let end=a.length-1;end>0;end--){let moved=false
+ for(let i=0;i<end;i++){frame('Comparamos '+a[i]+' con '+a[i+1]+'. '+(a[i]>a[i+1]?'El mayor debe avanzar.':'Ya están en orden.'),[i,i+1]);if(a[i]>a[i+1]){swap(i,i+1);moved=true}}
+ if(!moved){frame('No hubo intercambios. Podemos terminar.');break}}
+ }else if(k===1){
+ for(let i=0;i<a.length-1;i++){let m=i
+ for(let j=i+1;j<a.length;j++){frame('Buscamos el menor entre '+a[m]+' y '+a[j]+'.',[m,j]);if(a[j]<a[m])m=j}
+ if(m!==i)swap(i,m)}
+ }else{
+ let found=-1
+ if(k===2){for(let i=0;i<a.length;i++){frame('Comparamos '+x+' con la posición '+i+'.',[i]);if(a[i]===x){found=i;break}}}
+ else{a.sort((u,v)=>u-v);frame('Primero ordenamos. El índice final corresponde al arreglo ordenado.')
+ let l=0,r=a.length-1;while(l<=r){let m=Math.floor((l+r)/2);frame('Intervalo ['+l+', '+r+']. Centro '+m+' con valor '+a[m]+'. '+(x<a[m]?'Seguimos a la izquierda.':x>a[m]?'Seguimos a la derecha.':'Coincide.'),[m]);if(a[m]===x){found=m;break}if(a[m]<x)l=m+1;else r=m-1}}
+ frame(found===-1?'El valor no está en el arreglo. El método devuelve −1.':'Encontramos '+x+' en el índice '+found+'.',[found],true)}
+ if(k<2)frame('Resultado ascendente · '+a.join('  →  '),a.map((_,i)=>i),true)
+ render()
+}
+function render(){const f=frames[pos],chart=$('chart');chart.replaceChildren()
+ f.a.forEach((v,i)=>{let col=document.createElement('div'),bar=document.createElement('b'),val=document.createElement('strong');val.textContent=v;bar.style.height=(8+190*v/Math.max(...f.a,1))+'px';if(f.active.includes(i))col.className=f.final?'done':'on';col.append(val,bar,'['+i+']');chart.append(col)})
+ $('step').textContent=f.msg;$('index').textContent='PASO '+(pos+1)+' DE '+frames.length;$('meter').value=(pos+1)/frames.length
+ $('prev').disabled=pos===0;$('next').disabled=pos===frames.length-1;if($('next').disabled)pause()}
+$('lab').onsubmit=prepare;$('algo').onchange=prepare;$('start').onclick=()=>{pause();pos=0;render()};$('prev').onclick=()=>{pause();pos--;render()};$('next').onclick=()=>{pause();pos++;render()}
+$('play').onclick=()=>{if(timer)return pause();if(pos===frames.length-1){pos=0;render()}$('play').textContent='Pausar';timer=setInterval(()=>{pos++;render()},950)}
+prepare()</script></html>

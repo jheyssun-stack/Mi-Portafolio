@@ -2,9 +2,9 @@ const API_BASE=(window.JHEYVX_CONFIG?.apiBaseUrl||'').replace(/\/+$/,'');
 export const apiUrl=path=>API_BASE+path;
 const TOKEN='jheyvx-token',USER='jheyvx-user';
 
-export function currentUser(){try{const user=JSON.parse(localStorage.getItem(USER));if(user?.demo){logout();return null}return user}catch{return null}}
-export function rememberUser(user){localStorage.setItem(USER,JSON.stringify(user))}
-export function logout(){localStorage.removeItem(TOKEN);localStorage.removeItem(USER)}
+export function currentUser(){try{const user=JSON.parse(sessionStorage.getItem(USER));if(user?.demo){logout();return null}return user}catch{return null}}
+export function rememberUser(user){sessionStorage.setItem(USER,JSON.stringify(user))}
+export function logout(){sessionStorage.removeItem(TOKEN);localStorage.removeItem(TOKEN);sessionStorage.removeItem(USER);localStorage.removeItem(USER)}
 
 async function readResponse(response){
   const data=response.status===204?null:await response.json().catch(()=>null);
@@ -19,7 +19,7 @@ export async function login(email,password){
   catch{throw Error('No se pudo conectar con JHEYVX Academy. El servidor todavía no está publicado o está apagado.')}
   const result=await readResponse(response);
   if(!result?.token||!result?.user)throw Error('El servidor no devolvió una sesión válida.');
-  localStorage.setItem(TOKEN,result.token);rememberUser(result.user);return result.user;
+  sessionStorage.setItem(TOKEN,result.token);rememberUser(result.user);return result.user;
 }
 
 export async function register(fullName,email,password,program='Por asignar'){
@@ -35,7 +35,7 @@ export async function oauthProviders(){
 }
 
 async function request(path,method='GET',body){
-  const token=localStorage.getItem(TOKEN)||'';let response;
+  const token=sessionStorage.getItem(TOKEN)||'';let response;
   try{response=await fetch(apiUrl(path),{method,credentials:'include',headers:{Accept:'application/json','Content-Type':'application/json',...(token?{Authorization:`Bearer ${token}`}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})})}
   catch{throw Error('No se pudo conectar con el API de JHEYVX Academy. Revisa la dirección configurada y que el servidor esté activo.')}
   return readResponse(response);

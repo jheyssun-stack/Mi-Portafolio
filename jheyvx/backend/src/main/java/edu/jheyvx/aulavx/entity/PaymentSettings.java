@@ -11,6 +11,7 @@ public class PaymentSettings {
     @Id public Long id = 1L;
     @Column(nullable = false, length = 100) public String provider = "Pendiente de configurar";
     @Column(nullable = false, length = 140) public String payee = "";
-    @Column(nullable = false, length = 300) public String instructions = "Configura los medios de pago desde administración.";
+    @Column(nullable = false, length = 300) public String instructions = "";
+    @Column(name = "checkout_url", length = 500) public String checkoutUrl = "";
     @Column(name = "qr_image_url", nullable = false, length = 500) public String qrImageUrl = "";
 }

@@ -33,6 +33,8 @@ public class OAuthClientsConfiguration {
         if (id.isEmpty() || secret.isEmpty()) return;
         registrations.add(ClientRegistrations.fromIssuerLocation("https://accounts.google.com")
                 .registrationId("google")
+                .redirectUri("{baseUrl}/login/oauth2/code/{registrationId}")
+                .userNameAttributeName("sub")
                 .clientId(id)
                 .clientSecret(secret)
                 .scope("openid", "profile", "email")

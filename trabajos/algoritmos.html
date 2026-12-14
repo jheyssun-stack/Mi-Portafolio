@@ -361,9 +361,9 @@ const weeks = [
   {n:11, desc:"33 infografías: lista circular de pacientes y operaciones circulares con alumnos."},
   {n:12, desc:"27 infografías sobre citas médicas y operaciones de listas doblemente enlazadas."},
   {n:13, desc:"20 infografías: listas circulares dobles y sus operaciones."},
-  {n:14, desc:"77 infografías: árboles binarios, búsquedas, recorridos y reportes."},
-  {n:15, desc:"4 infografías: fundamentos del TDA grafo, representaciones, operaciones, conectividad y recorridos BFS/DFS."},
-  {n:16, desc:"Sin infografías registradas todavía en esta semana."}
+  {n:14, desc:"77 infografías · Árboles, almacén y expedientes en cinco actividades."},
+  {n:15, desc:"72 infografías · Fundamentos, rutas, redes de estudio y logística."},
+  {n:16, desc:"14 infografías · Arreglos, búsqueda y ordenamiento con laboratorio interactivo."}
 ];
 
 const titles6 = {
@@ -397,7 +397,7 @@ function rawUrl(path) {
 let algorithmManifestPromise;
 async function findWeekFiles(n) {
   if (!algorithmManifestPromise) {
-    algorithmManifestPromise = fetch("../assets/algorithm-images.json")
+    algorithmManifestPromise = fetch("../assets/algorithm-images.json?v=20261214")
       .then(response => {
         if (!response.ok) throw new Error("No se pudo cargar el índice local de imágenes.");
         return response.json();
@@ -406,7 +406,7 @@ async function findWeekFiles(n) {
   const manifest = await algorithmManifestPromise;
   const entry = manifest[String(n)];
   if (!entry) return null;
-  const asFile = path => ({ type: "file", name: path.split("/").pop(), path });
+  const asFile = path => ({ type: "file", name: manifest.titles?.[path] || path.split("/").pop(), path });
   const normalizeGroup = group => ({
     name: group.name,
     files: (group.files || []).map(asFile),
@@ -429,9 +429,16 @@ function addImageCard(gallery, file) {
     document.getElementById("lightboxImg").src = src;
     document.getElementById("lightbox").classList.add("open");
   });
-  img.onerror = () => card.remove();
+  img.onerror = () => {img.alt = "Vista no disponible · " + file.name};
+  img.tabIndex = 0;
+  img.setAttribute("role","button");
+  img.onkeydown = e => { if(e.key==="Enter"||e.key===" "){e.preventDefault();img.click()} };
   card.appendChild(img);
-  card.appendChild(make("div", "cap", file.name));
+  const view = make("a","cap",file.name + " ↗");
+  view.href = src;
+  view.target = "_blank";
+  view.rel = "noopener";
+  card.appendChild(view);
   gallery.appendChild(card);
 }
 
@@ -508,6 +515,22 @@ async function loadWeek(w, inside) {
   try {
     const result = await findWeekFiles(w.n);
     inside.replaceChildren();
+    if (w.n >= 14 && w.n <= 16) {
+      const wrap = make("div", "links");
+      const folder = "algoritmos-referencias/semana-" + w.n + "/";
+      if (w.n === 16) {
+        const lab = make("a", "btn", "▶ Abrir laboratorio interactivo");
+        lab.href = folder + "laboratorio.html";
+        lab.target = "_blank";
+        lab.rel = "noopener";
+        wrap.appendChild(lab);
+      }
+      const zip = make("a", "btn", "Descargar Java y resultados · ZIP");
+      zip.href = folder + "java-" + w.n + ".zip";
+      zip.download = "";
+      wrap.appendChild(zip);
+      inside.appendChild(wrap);
+    }
     if (!result) {
       inside.appendChild(make("div", "empty", `La Semana ${w.n} aún no tiene archivos cargados.`));
       return;

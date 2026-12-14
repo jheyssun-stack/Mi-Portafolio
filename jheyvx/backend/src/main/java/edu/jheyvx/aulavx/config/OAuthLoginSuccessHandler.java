@@ -122,7 +122,7 @@ public class OAuthLoginSuccessHandler implements AuthenticationSuccessHandler {
         ResponseCookie cookie = ResponseCookie.from("jheyvx_token", jwtValue)
                 .httpOnly(true)
                 .secure(request.isSecure())
-                .sameSite(request.isSecure() ? "None" : "Lax")
+                .sameSite("Lax")
                 .path("/")
                 .maxAge(Duration.ofMinutes(tokenMinutes))
                 .build();

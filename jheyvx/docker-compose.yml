@@ -1,6 +1,7 @@
 services:
   db:
     image: mysql:8.4
+    command: ["--performance-schema=OFF", "--innodb-buffer-pool-size=96M", "--max-connections=45"]
     restart: unless-stopped
     environment:
       MYSQL_DATABASE: ${MYSQL_DATABASE:-jheyvx}
@@ -20,6 +21,7 @@ services:
     build: ./backend
     restart: unless-stopped
     environment:
+      JAVA_TOOL_OPTIONS: "-Xms96m -Xmx384m -XX:ActiveProcessorCount=2"
       SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/${MYSQL_DATABASE:-jheyvx}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
       SPRING_DATASOURCE_USERNAME: ${MYSQL_USER:-jheyvx}
       SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD:-change_this_local_password}
@@ -27,7 +29,7 @@ services:
       ADMIN_EMAIL: ${ADMIN_EMAIL:?Define tu ADMIN_EMAIL en .env}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
       FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-http://localhost:5173}
-      FRONTEND_RETURN_URL: ${FRONTEND_RETURN_URL:-http://localhost:5173/}
+      FRONTEND_RETURN_URL: ${FRONTEND_RETURN_URL:-http://localhost:5173/frontend/dist/index.html}
       SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-}
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
@@ -38,9 +40,11 @@ services:
       db: {condition: service_healthy}
     networks: [jheyvx]
   web:
-    build: ./frontend
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
     restart: unless-stopped
-    ports: ["${WEB_BIND:-0.0.0.0}:${WEB_PORT:-5173}:80"]
+    ports: ["${WEB_BIND:-127.0.0.1}:${WEB_PORT:-5173}:80"]
     depends_on: [api]
     networks: [jheyvx]
   caddy:

@@ -72,12 +72,13 @@ public class SecurityConfig {
                 .cors(Customizer.withDefaults())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/login", "/api/auth/register", "/api/auth/providers",
+                        .requestMatchers("/api/catalog", "/api/auth/login", "/api/auth/register", "/api/auth/providers",
                                 "/api/auth/logout", "/actuator/health", "/error", "/oauth2/**",
                                 "/login/oauth2/**")
                         .permitAll()
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .anyRequest().authenticated())
+                .exceptionHandling(errors -> errors.authenticationEntryPoint((req, res, e) -> res.sendError(401)))
                 .authenticationProvider(provider)
                 .addFilterBefore(jwt, UsernamePasswordAuthenticationFilter.class);
 
