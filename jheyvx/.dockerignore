@@ -21,3 +21,6 @@
 !frontend/Dockerfile.prebuilt
 !frontend/dist/
 !frontend/dist/**
+!administracion.html
+!docente.html
+!estudiante.html
