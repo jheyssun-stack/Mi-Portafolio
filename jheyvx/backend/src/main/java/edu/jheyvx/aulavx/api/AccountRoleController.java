@@ -69,19 +69,7 @@ class AccountRoleController {
             throw new IllegalArgumentException("No puedes quitarte tu propio acceso de administración mientras tienes la sesión abierta.");
         }
 
-        String newPassword = input.password() == null ? "" : input.password();
-        if (nextRole == AppUser.Role.ADMIN && !newPassword.isBlank() && newPassword.length() < 16) {
-            throw new IllegalArgumentException("La nueva contraseña de administración debe tener al menos 16 caracteres.");
-        }
-        if (nextRole == AppUser.Role.ADMIN && user.role != AppUser.Role.ADMIN && newPassword.length() < 16) {
-            throw new IllegalArgumentException("Define una contraseña nueva de al menos 16 caracteres para habilitar esta cuenta administrativa.");
-        }
-        if (nextRole == AppUser.Role.TEACHER && user.role != AppUser.Role.TEACHER && newPassword.length() < 16) {
-            throw new IllegalArgumentException("Define una contraseña nueva de al menos 16 caracteres para habilitar esta cuenta docente.");
-        }
-
         user.role = nextRole;
-        if (!newPassword.isBlank()) user.passwordHash = encoder.encode(newPassword);
         if (nextRole == AppUser.Role.STUDENT) activateStudentProfile(user);
         else students.findByEmailIgnoreCase(user.email).ifPresent(profile -> {
             profile.active = false;

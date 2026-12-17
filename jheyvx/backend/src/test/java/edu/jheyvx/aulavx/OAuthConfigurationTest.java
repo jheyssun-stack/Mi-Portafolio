@@ -21,8 +21,8 @@ class OAuthConfigurationTest {
     @Autowired ClientRegistrationRepository clients;
 
     @Test
-    void registersGoogleAndFacebookOnlyWhenOAuthProfileIsEnabled() {
+    void registersOnlyGoogleWhenOAuthProfileIsEnabled() {
         assertThat(clients.findByRegistrationId("google")).isNotNull();
-        assertThat(clients.findByRegistrationId("facebook")).isNotNull();
+        assertThat(clients.findByRegistrationId("facebook")).isNull();
     }
 }

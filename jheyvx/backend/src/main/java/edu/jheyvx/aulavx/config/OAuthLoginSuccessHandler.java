@@ -59,7 +59,7 @@ public class OAuthLoginSuccessHandler implements AuthenticationSuccessHandler {
         }
         boolean verifiedGoogle = "google".equals(provider)
                 && Boolean.TRUE.equals(profile.getAttribute("email_verified"));
-        if ("google".equals(provider) && !verifiedGoogle) {
+        if (!verifiedGoogle) {
             fail(response);
             return;
         }
@@ -78,10 +78,7 @@ public class OAuthLoginSuccessHandler implements AuthenticationSuccessHandler {
             var linkedAccount = users.findByOauthProviderAndOauthSubject(provider, socialSubject);
             if (linkedAccount.isPresent()) {
                 user = linkedAccount.get();
-                boolean ownerLogin = verifiedGoogle && email.equals(user.email)
-                        && user.role == AppUser.Role.ADMIN;
-                if (!user.active || !email.equals(user.email)
-                        || (user.role != AppUser.Role.STUDENT && !ownerLogin)) {
+                if (!user.active || !email.equalsIgnoreCase(user.email)) {
                     fail(response);
                     return;
                 }
@@ -89,11 +86,9 @@ public class OAuthLoginSuccessHandler implements AuthenticationSuccessHandler {
                 var existingAccount = users.findByEmailIgnoreCase(email);
                 if (existingAccount.isPresent()) {
                     user = existingAccount.get();
-                    boolean ownerLogin = verifiedGoogle && email.equals(user.email)
-                            && user.role == AppUser.Role.ADMIN;
-                    boolean verifiedStudentLink = verifiedGoogle && user.role == AppUser.Role.STUDENT;
-                    if (!user.active || (!ownerLogin && !verifiedStudentLink)
-                            || (user.oauthProvider != null && !user.oauthProvider.isBlank())) {
+                    // Roles come only from the campus database. Google verifies the email.
+                    if (!user.active || (user.oauthProvider != null && !user.oauthProvider.isBlank()
+                            && !"facebook".equals(user.oauthProvider))) {
                         fail(response);
                         return;
                     }

@@ -23,7 +23,6 @@ public class OAuthClientsConfiguration {
     ClientRegistrationRepository clientRegistrationRepository(Environment environment) {
         List<ClientRegistration> registrations = new ArrayList<>();
         addGoogle(environment, registrations);
-        addFacebook(environment, registrations);
         return new InMemoryClientRegistrationRepository(registrations);
     }
 
@@ -37,6 +36,7 @@ public class OAuthClientsConfiguration {
                 .userNameAttributeName("sub")
                 .clientId(id)
                 .clientSecret(secret)
+                .clientAuthenticationMethod(ClientAuthenticationMethod.CLIENT_SECRET_POST)
                 .scope("openid", "profile", "email")
                 .clientName("Google")
                 .build());
@@ -71,8 +71,7 @@ public class OAuthClientsConfiguration {
         @Override
         public boolean matches(ConditionContext context, AnnotatedTypeMetadata metadata) {
             Environment env = context.getEnvironment();
-            return configuredPair(env, "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET")
-                    || configuredPair(env, "FACEBOOK_CLIENT_ID", "FACEBOOK_CLIENT_SECRET");
+            return configuredPair(env, "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET");
         }
 
         private boolean configuredPair(Environment env, String id, String secret) {

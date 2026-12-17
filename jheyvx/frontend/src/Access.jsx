@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import { api, apiUrl, login, logout, register } from './api.js'
+import { api, apiUrl } from './api.js'
 import adminArt from './role-art/admin.svg'
 import teacherArt from './role-art/teacher.svg'
 import studentArt from './role-art/student.svg'
@@ -15,13 +15,13 @@ const roles = {
   TEACHER: {
     slug: 'docente', label: 'Docente', short: 'ESPACIO DOCENTE',
     description: 'Publica clases y acompaña el progreso de tus estudiantes.',
-    access: 'Tu cuenta docente debe ser creada por el administrador.', image: teacherArt,
+    access: 'Usa tu cuenta de Google autorizada por administración.', image: teacherArt,
     icon: '▤', headline: 'Enseña con propósito',
   },
   STUDENT: {
     slug: 'estudiante', label: 'Estudiante', short: 'AULA VIRTUAL',
     description: 'Inscríbete en cursos, revisa tus clases y sigue tu avance.',
-    access: 'Puedes crear una cuenta gratuita para comenzar.', image: studentArt,
+    access: 'Entra o crea tu cuenta con Google.', image: studentArt,
     icon: '◈', headline: 'Aprende a tu ritmo',
   },
 }
@@ -50,7 +50,7 @@ export default function Access({ onLogin, oauthError = '' }) {
     || roleFrom(sessionStorage.getItem('jheyvx-oauth-role'))
     || (params.get('registro') === '1' ? 'STUDENT' : null)
   const [role, choose] = useState(initialRole)
-  const [create, mode] = useState(params.get('registro') === '1' && initialRole === 'STUDENT')
+  const [create, mode] = useState(false)
   const [providers, setProviders] = useState([])
   const [online, connected] = useState(null)
   const [busy, wait] = useState(false)
@@ -86,38 +86,13 @@ export default function Access({ onLogin, oauthError = '' }) {
     setAddress(null)
   }
 
-  async function send(event) {
-    event.preventDefault()
-    if (!online || busy || !role) return
-    const form = new FormData(event.currentTarget)
-    wait(true)
-    fail('')
-    try {
-      const account = create
-        ? await register(form.get('name'), form.get('email'), form.get('password'), 'Por asignar')
-        : await login(form.get('email'), form.get('password'))
-      if (account.role !== role) {
-        logout()
-        throw new Error(`Esta cuenta no tiene perfil de ${selected.label.toLowerCase()}. Elige el acceso que corresponde a tu cuenta.`)
-      }
-      sessionStorage.removeItem('jheyvx-oauth-role')
-      onLogin(account)
-    } catch (err) {
-      fail(err.message)
-    } finally {
-      wait(false)
-    }
-  }
-
   function startSocial(event, provider) {
     event.preventDefault()
     sessionStorage.setItem('jheyvx-oauth-role', role)
     location.assign(apiUrl(`/oauth2/authorization/${provider}`))
   }
 
-  const socialProviders = role === 'STUDENT'
-    ? providers
-    : role === 'ADMIN' ? providers.filter(provider => provider === 'google') : []
+  const googleAvailable = providers.includes('google')
 
   return <main className={`access-screen ${selected ? `access-${selected.slug}` : 'access-selector'}`}>
     <div className="access-glow access-glow-one" aria-hidden="true" />
@@ -143,7 +118,7 @@ export default function Access({ onLogin, oauthError = '' }) {
           <i>Entrar a mi espacio <b>↗</b></i>
         </button>)}
       </div>
-      <p className="access-security-note"><span>✦</span> Las cuentas docentes se habilitan desde administración. El registro abierto es solo para estudiantes.</p>
+      <p className="access-security-note"><span>✦</span> Google es el único método de acceso. Administración asigna los roles docentes y administrativos.</p>
     </section> : <section className="access-login-layout">
       <div className="access-visual">
         <button className="access-back" onClick={backToRoles}>← Elegir otro perfil</button>
@@ -163,38 +138,24 @@ export default function Access({ onLogin, oauthError = '' }) {
       </div>
 
       <section className="access-form-wrap">
-        <form className="access-form" onSubmit={send}>
+        <form className="access-form" onSubmit={event => event.preventDefault()}>
           <div className="access-form-mark">{selected.icon}</div>
           <small className="access-kicker">{selected.short}</small>
           <h2>{create ? 'Crea tu cuenta' : `Hola, ${selected.label.toLowerCase()}`}</h2>
           <p>{create ? 'Regístrate como estudiante y empieza a aprender.' : selected.access}</p>
 
-          {online === null ? <p className="access-status" role="status">Conectando con el aula…</p> : !online ? <aside className="access-alert" role="status">
-            <b>El servidor del aula no responde</b>
-            <span>El acceso se habilitará cuando la plataforma esté publicada y conectada al servidor.</span>
-            <button type="button" onClick={() => location.reload()}>Reintentar conexión</button>
-          </aside> : role === 'ADMIN' ? <>
-            <div className="admin-account"><span>CUENTA PROPIETARIA</span><strong>jheyssun@gmail.com</strong><small>Usa Google con este correo. Las demás cuentas administrativas ingresan con el correo y contraseña definidos por el administrador.</small></div>
-            {socialProviders.includes('google')
-              ? <a className="social-action" href={apiUrl('/oauth2/authorization/google')} onClick={event => startSocial(event, 'google')}><b className="google-g">G</b> Continuar con Google <i>↗</i></a>
-              : <div className="access-alert"><b>Google aún no está conectado</b><span>El proveedor Google debe estar configurado en el servidor para permitir el acceso de administración.</span></div>}
-            <div className="social-divider">o usa tu cuenta administrativa</div>
-            <label>Correo electrónico<input autoComplete="username" name="email" type="email" required maxLength="150" defaultValue="jheyssun@gmail.com" placeholder="correo@dominio.com"/></label>
-            <label>Contraseña<span className="password-field"><input type={show ? 'text' : 'password'} name="password" autoComplete="current-password" required placeholder="Tu contraseña administrativa"/><button type="button" onClick={() => view(!show)}>{show ? 'Ocultar' : 'Ver'}</button></span></label>
+          {online === null ? <p className="access-status" role="status">Conectando con el aula…</p> : !online ?
+            <aside className="access-alert" role="status"><b>El servidor del aula no responde</b>
+              <button type="button" onClick={() => location.reload()}>Reintentar conexión</button></aside> : <>
+            {googleAvailable ? <a className="social-action" href={apiUrl('/oauth2/authorization/google')}
+              onClick={event => startSocial(event, 'google')}><b className="google-g">G</b> Continuar con Google <i>↗</i></a>
+              : <aside className="access-alert" role="status"><b>Google aún no está conectado</b>
+                <button type="button" onClick={() => location.reload()}>Reintentar conexión</button></aside>}
+            {role === 'ADMIN' && <div className="admin-account"><span>CUENTA PROPIETARIA</span><strong>jheyssun@gmail.com</strong><small>Selecciona tu cuenta de Google autorizada.</small></div>}
+            {role === 'TEACHER' && <div className="teacher-note">Usa el correo de Google habilitado por administración.</div>}
+            {role === 'STUDENT' && <small className="access-privacy">Tu primera entrada con Google crea tu perfil de estudiante gratuitamente.</small>}
             {error && <p className="access-error" role="alert">{error}</p>}
-            <button className="access-submit" disabled={busy}>{busy ? 'Un momento…' : 'Iniciar sesión'} <i>↗</i></button>
-          </> : <>
-            {create && <label>Nombre completo<input autoComplete="name" name="name" required minLength="3" maxLength="140" placeholder="Tu nombre y apellidos"/></label>}
-            <label>Correo electrónico<input autoComplete="email" name="email" type="email" required maxLength="150" placeholder="nombre@correo.com"/></label>
-            <label>Contraseña<span className="password-field"><input type={show ? 'text' : 'password'} name="password" autoComplete={create ? 'new-password' : 'current-password'} required minLength={create ? 8 : 1} maxLength="72" placeholder={create ? 'Mínimo 8 caracteres' : 'Tu contraseña'}/><button type="button" onClick={() => view(!show)}>{show ? 'Ocultar' : 'Ver'}</button></span></label>
-            {error && <p className="access-error" role="alert">{error}</p>}
-            <button className="access-submit" disabled={busy}>{busy ? 'Un momento…' : create ? 'Crear cuenta gratis' : 'Iniciar sesión'} <i>↗</i></button>
-            {role === 'STUDENT' && <div className="access-register-switch">{create ? '¿Ya tienes cuenta?' : '¿Primera vez aquí?'} <button type="button" onClick={() => chooseRole('STUDENT', !create)}>{create ? 'Inicia sesión' : 'Regístrate gratis'}</button></div>}
-            {role === 'TEACHER' && <div className="teacher-note">¿Aún no tienes cuenta docente? Pide al administrador que habilite tu correo.</div>}
-            {socialProviders.length > 0 && <><div className="social-divider">o continúa con</div><div className="social-row">{socialProviders.map(provider => <a key={provider} className="social-action" href={apiUrl(`/oauth2/authorization/${provider}`)} onClick={event => startSocial(event, provider)}><b className={provider === 'google' ? 'google-g' : 'facebook-g'}>{provider === 'google' ? 'G' : 'f'}</b>{provider === 'google' ? 'Google' : 'Facebook'} <i>↗</i></a>)}</div></>}
-            {role === 'STUDENT' && !create && <small className="access-privacy">Al registrarte obtienes un perfil de estudiante. Las cuentas docentes y administrativas no se crean desde este formulario.</small>}
           </>}
-          {role === 'ADMIN' && <small className="access-privacy">Acceso protegido. La cuenta administradora no tiene una contraseña pública en la página.</small>}
         </form>
         <footer className="access-form-footer">JV · JHEYVX ACADEMY <span>ACCESO SEGURO</span></footer>
       </section>

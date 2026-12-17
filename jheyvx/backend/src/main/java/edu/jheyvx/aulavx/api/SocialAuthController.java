@@ -33,7 +33,7 @@ class SocialAuthController {
         if (repository == null) {
             return List.of();
         }
-        return List.of("google", "facebook").stream()
+        return List.of("google").stream()
                 .filter(id -> repository.findByRegistrationId(id) != null)
                 .toList();
     }

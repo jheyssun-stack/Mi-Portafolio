@@ -49,7 +49,7 @@ class TeacherController {
         AppUser teacher = new AppUser();
         teacher.email = email;
         teacher.fullName = input.fullName().trim().replaceAll("\\s+", " ");
-        teacher.passwordHash = encoder.encode(input.password());
+        teacher.passwordHash = encoder.encode(java.util.UUID.randomUUID().toString());
         teacher.role = AppUser.Role.TEACHER;
         teacher.active = true;
         return view(users.save(teacher));
@@ -64,9 +64,12 @@ class TeacherController {
         users.findByEmailIgnoreCase(email).filter(other -> !other.id.equals(id)).ifPresent(other -> {
             throw new IllegalArgumentException("Ese correo ya pertenece a otra cuenta.");
         });
+        if (!teacher.email.equalsIgnoreCase(email)) {
+            teacher.oauthProvider = null;
+            teacher.oauthSubject = null;
+        }
         teacher.email = email;
         teacher.fullName = input.fullName().trim().replaceAll("\\s+", " ");
-        teacher.passwordHash = encoder.encode(input.password());
         return view(users.save(teacher));
     }
 
