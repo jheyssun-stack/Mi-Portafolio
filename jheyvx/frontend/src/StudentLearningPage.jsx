@@ -24,11 +24,11 @@ export default function StudentLearningPage({ courses = [], enrollments = [], pa
         <small>{item.courseCode} · PERIODO {item.term}</small><h3>{item.courseName}</h3><span>● Matrícula activa</span>
         <Lessons courseId={item.courseId} courseCode={item.courseCode} courseName={item.courseName}/>
       </article>)}</div> : <p className="student-empty">Todavía no tienes una clase activa. Inscríbete en una opción gratuita o solicita acceso a un curso pagado.</p>}
-      {pending.length > 0 && <div className="student-pending"><b>{pending.length} solicitud{pending.length === 1 ? '' : 'es'} en revisión</b><span>El administrador debe aprobar el acceso después de revisar el pago fuera de la plataforma. Este sitio no cobra en línea.</span></div>}
+      {pending.length > 0 && <div className="student-pending"><b>{pending.length} solicitud{pending.length === 1 ? '' : 'es'} en revisión</b><span>El acceso se habilita cuando se confirma el pago. Consulta tus notificaciones para ver novedades.</span></div>}
     </section>
 
     <section className="student-class-list">
-      <div className="student-section-title"><div><small>CATÁLOGO ACADÉMICO</small><h2>Explorar cursos</h2></div><span>Gratis · inscripción directa &nbsp; / &nbsp; Pagados · revisión manual</span></div>
+      <div className="student-section-title"><div><small>CATÁLOGO ACADÉMICO</small><h2>Explorar cursos</h2></div><span>Gratis · inscripción directa &nbsp; / &nbsp; Pagados · pago seguro o transferencia</span></div>
       {published.length ? <div className="student-course-grid">{published.map((course, index) => {
         const id = Number(course.id), hasAccess = activeIds.has(id), hasRequest = pendingIds.has(id);
         return <article className={'student-course-card course-tone-' + (index % 3)} key={course.id}>
@@ -36,11 +36,11 @@ export default function StudentLearningPage({ courses = [], enrollments = [], pa
           <p>{course.description || 'Curso disponible en JHEYVX Academy.'}</p>
           <div className="student-course-foot"><b>{course.free ? 'GRATUITO' : `S/ ${Number(course.price || 0).toFixed(2)}`}</b>
             {hasAccess ? <a className="student-open-course" href={'../../curso.html?curso=' + encodeURIComponent(course.code)}>Ver temario ↗</a>
-              : <button disabled={hasRequest} onClick={() => onEnroll(course)}>{hasRequest ? 'Solicitud enviada' : course.free ? 'Inscribirme ↗' : 'Solicitar acceso ↗'}</button>}
+              : <button disabled={hasRequest} onClick={() => onEnroll(course)}>{hasRequest ? 'Solicitud enviada' : course.free ? 'Inscribirme ↗' : 'Comprar curso ↗'}</button>}
           </div>
         </article>;
       })}</div> : <p className="student-empty">Aún no hay cursos publicados. Vuelve a consultar más adelante.</p>}
-      {published.some((course) => !course.free) && hasPaymentInfo && <PaymentInstructions payments={payments}/>}
+
     </section>
   </>;
 }

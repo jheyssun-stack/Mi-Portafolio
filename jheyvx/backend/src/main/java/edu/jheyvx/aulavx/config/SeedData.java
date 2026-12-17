@@ -45,6 +45,11 @@ public class SeedData {
                 courses.save(course("SIS204", "Base de datos I", "Diseño relacional, consultas SQL y buenas prácticas.", 4));
                 courses.save(course("SIS221", "Desarrollo de aplicaciones", "Interfaces React y servicios REST conectados.", 3));
             }
+            // Migrate only the original demonstration price, preserving custom prices.
+            courses.findAll().stream().filter(c -> c.code.equals("SIS204") && !c.free
+                    && new java.math.BigDecimal("49.90").compareTo(c.price)==0).forEach(c -> {
+                c.price=new java.math.BigDecimal("5.00"); courses.save(c);
+            });
             for (Course c : courses.findAll()) {
                 if (!lessons.findByCourseIdOrderById(c.id).isEmpty()) continue;
                 switch (c.code) {
@@ -93,7 +98,7 @@ public class SeedData {
         course.description = description;
         course.credits = credits;
         course.free = !"SIS204".equals(code);
-        course.price = course.free ? java.math.BigDecimal.ZERO : new java.math.BigDecimal("49.90");
+        course.price = course.free ? java.math.BigDecimal.ZERO : new java.math.BigDecimal("5.00");
         return course;
     }
 }

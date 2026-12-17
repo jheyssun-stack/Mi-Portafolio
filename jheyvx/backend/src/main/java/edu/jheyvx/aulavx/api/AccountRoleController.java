@@ -35,9 +35,11 @@ class AccountRoleController {
     private final Students students;
     private final PasswordEncoder encoder;
     private final String ownerEmail;
+    private final edu.jheyvx.aulavx.service.NoticeService notices;
 
     AccountRoleController(Users users, Students students, PasswordEncoder encoder,
-            @Value("${app.admin.email}") String ownerEmail) {
+            @Value("${app.admin.email}") String ownerEmail, edu.jheyvx.aulavx.service.NoticeService notices) {
+        this.notices = notices;
         this.users = users;
         this.students = students;
         this.encoder = encoder;
@@ -69,13 +71,17 @@ class AccountRoleController {
             throw new IllegalArgumentException("No puedes quitarte tu propio acceso de administración mientras tienes la sesión abierta.");
         }
 
+        AppUser.Role previous = user.role;
         user.role = nextRole;
         if (nextRole == AppUser.Role.STUDENT) activateStudentProfile(user);
         else students.findByEmailIgnoreCase(user.email).ifPresent(profile -> {
             profile.active = false;
             students.save(profile);
         });
-        return view(users.save(user));
+        users.save(user);
+        if(previous != nextRole) notices.send(user.email,"ROLE","Perfil actualizado",
+                "Tu nuevo perfil en JHEYVX Academy es " + nextRole.name() + ".",""); 
+        return view(user);
     }
 
     private void activateStudentProfile(AppUser user) {

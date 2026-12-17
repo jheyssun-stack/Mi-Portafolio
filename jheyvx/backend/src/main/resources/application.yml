@@ -18,6 +18,10 @@ app:
   cors:
     allowed-origin: ${FRONTEND_ORIGIN:http://localhost:5173}
   frontend-return-url: ${FRONTEND_RETURN_URL:${FRONTEND_ORIGIN:http://localhost:5173}/}
+  culqi:
+    enabled: ${CULQI_ENABLED:false}
+    public-key: ${CULQI_PUBLIC_KEY:}
+    secret-key: ${CULQI_SECRET_KEY:}
   admin:
     email: ${ADMIN_EMAIL:}
     password: ${ADMIN_PASSWORD:}
