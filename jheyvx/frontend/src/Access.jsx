@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import { api, apiUrl } from './api.js'
+import { api, apiUrl, login, register, logout } from './api.js'
 import adminArt from './role-art/admin.svg'
 import teacherArt from './role-art/teacher.svg'
 import studentArt from './role-art/student.svg'
@@ -50,7 +50,7 @@ export default function Access({ onLogin, oauthError = '' }) {
     || roleFrom(sessionStorage.getItem('jheyvx-oauth-role'))
     || (params.get('registro') === '1' ? 'STUDENT' : null)
   const [role, choose] = useState(initialRole)
-  const [create, mode] = useState(false)
+  const [create, mode] = useState(params.get('registro') === '1')
   const [providers, setProviders] = useState([])
   const [online, connected] = useState(null)
   const [busy, wait] = useState(false)
@@ -92,6 +92,16 @@ export default function Access({ onLogin, oauthError = '' }) {
     location.assign(apiUrl(`/oauth2/authorization/${provider}`))
   }
 
+  async function submitEmail(event) {
+    event.preventDefault()
+    const fields = new FormData(event.currentTarget)
+    fail(''); wait(true)
+    try {
+      const account = create ? await register(fields.get('name'), fields.get('email'), fields.get('password')) : await login(fields.get('email'), fields.get('password'))
+      if (account.role !== role) { logout(); throw Error('Esta cuenta tiene otro perfil. Elige el perfil asignado por administración.') }
+      onLogin(account)
+    } catch (err) { fail(err.message) } finally { wait(false) }
+  }
   const googleAvailable = providers.includes('google')
 
   return <main className={`access-screen ${selected ? `access-${selected.slug}` : 'access-selector'}`}>
@@ -118,7 +128,7 @@ export default function Access({ onLogin, oauthError = '' }) {
           <i>Entrar a mi espacio <b>↗</b></i>
         </button>)}
       </div>
-      <p className="access-security-note"><span>✦</span> Google es el único método de acceso. Administración asigna los roles docentes y administrativos.</p>
+      <p className="access-security-note"><span>✦</span> Entra con Google o correo. Administración asigna los roles docentes y administrativos.</p>
     </section> : <section className="access-login-layout">
       <div className="access-visual">
         <button className="access-back" onClick={backToRoles}>← Elegir otro perfil</button>
@@ -138,7 +148,7 @@ export default function Access({ onLogin, oauthError = '' }) {
       </div>
 
       <section className="access-form-wrap">
-        <form className="access-form" onSubmit={event => event.preventDefault()}>
+        <form className="access-form" onSubmit={submitEmail}>
           <div className="access-form-mark">{selected.icon}</div>
           <small className="access-kicker">{selected.short}</small>
           <h2>{create ? 'Crea tu cuenta' : `Hola, ${selected.label.toLowerCase()}`}</h2>
@@ -151,6 +161,14 @@ export default function Access({ onLogin, oauthError = '' }) {
               onClick={event => startSocial(event, 'google')}><b className="google-g">G</b> Continuar con Google <i>↗</i></a>
               : <aside className="access-alert" role="status"><b>Google aún no está conectado</b>
                 <button type="button" onClick={() => location.reload()}>Reintentar conexión</button></aside>}
+            <div className="email-access">
+              {create && <label>Nombre completo<input name="name" autoComplete="name" required maxLength={140}/></label>}
+              <label>Correo electrónico<input type="email" name="email" autoComplete="email" required maxLength={150}/></label>
+              <label>Contraseña<input type={show ? 'text' : 'password'} name="password" autoComplete={create ? 'new-password' : 'current-password'} required minLength={create ? 8 : undefined} maxLength={100}/></label>
+              <button type="button" className="access-toggle" onClick={() => view(!show)}>{show ? 'Ocultar' : 'Mostrar'} contraseña</button>
+              <button type="submit" className="social-action" disabled={busy}>{busy ? 'Conectando…' : create ? 'Crear cuenta de estudiante' : 'Entrar con correo'}</button>
+              {role === 'STUDENT' && <button type="button" className="access-toggle" onClick={() => { mode(!create); fail(''); setAddress(role, !create) }}>{create ? 'Ya tengo cuenta · Iniciar sesión' : '¿No tienes cuenta? Regístrate'}</button>}
+            </div>
             {role === 'ADMIN' && <div className="admin-account"><span>CUENTA PROPIETARIA</span><strong>jheyssun@gmail.com</strong><small>Selecciona tu cuenta de Google autorizada.</small></div>}
             {role === 'TEACHER' && <div className="teacher-note">Usa el correo de Google habilitado por administración.</div>}
             {role === 'STUDENT' && <small className="access-privacy">Tu primera entrada con Google crea tu perfil de estudiante gratuitamente.</small>}

@@ -19,6 +19,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class OAuthLoginSuccessHandler implements AuthenticationSuccessHandler {
+    private final DemonstrationCourses demo;
     private final Users users;
     private final StudentAccountService accounts;
     private final JwtService jwt;
@@ -27,12 +28,14 @@ public class OAuthLoginSuccessHandler implements AuthenticationSuccessHandler {
     private final String adminEmail;
 
     public OAuthLoginSuccessHandler(
+            DemonstrationCourses demo,
             Users users,
             StudentAccountService accounts,
             JwtService jwt,
             @Value("${app.frontend-return-url:${app.cors.allowed-origin}/}") String frontendReturnUrl,
             @Value("${app.jwt.expiration-minutes}") long tokenMinutes,
             @Value("${app.admin.email:}") String adminEmail) {
+        this.demo = demo;
         this.users = users;
         this.accounts = accounts;
         this.jwt = jwt;
@@ -113,6 +116,7 @@ public class OAuthLoginSuccessHandler implements AuthenticationSuccessHandler {
             return;
         }
 
+        if (user.role == AppUser.Role.STUDENT && "google".equals(provider)) demo.grantVerifiedDemo(email);
         String jwtValue = jwt.create(user.email, user.role.name());
         ResponseCookie cookie = ResponseCookie.from("jheyvx_token", jwtValue)
                 .httpOnly(true)

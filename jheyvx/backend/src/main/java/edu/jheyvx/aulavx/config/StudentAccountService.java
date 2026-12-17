@@ -11,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class StudentAccountService {
+    @org.springframework.beans.factory.annotation.Value("${app.admin.email:}") private String ownerEmail;
     private final Users users;
     private final Students students;
     private final PasswordEncoder encoder;
@@ -25,6 +26,7 @@ public class StudentAccountService {
     public AppUser create(String email, String fullName, String password, String program,
             String oauthProvider, String oauthSubject) {
         String normalizedEmail = email.trim().toLowerCase(Locale.ROOT);
+        if (normalizedEmail.equalsIgnoreCase(ownerEmail == null ? "" : ownerEmail.trim())) { throw new IllegalArgumentException("Este correo está reservado para la cuenta propietaria."); }
         if (users.findByEmailIgnoreCase(normalizedEmail).isPresent()
                 || students.existsByEmailIgnoreCase(normalizedEmail)) {
             throw new IllegalArgumentException("Ya existe una cuenta con ese correo.");
