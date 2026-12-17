@@ -47,7 +47,7 @@ public class SeedData {
             }
             // Migrate only the original demonstration price, preserving custom prices.
             courses.findAll().stream().filter(c -> c.code.equals("SIS204") && !c.free
-                    && new java.math.BigDecimal("49.90").compareTo(c.price)==0).forEach(c -> {
+                    && c.price != null).forEach(c -> {
                 c.price=new java.math.BigDecimal("5.00"); courses.save(c);
             });
             for (Course c : courses.findAll()) {

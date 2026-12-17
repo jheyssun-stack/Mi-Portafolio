@@ -21,7 +21,7 @@ async function authenticateCard(token,amount,email){
 }
 export function Checkout({course,user,onClose,onRefresh}){
  const [config,setConfig]=useState(null),[method,setMethod]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState(''),[result,setResult]=useState(null),[phone,setPhone]=useState('');
- useEffect(()=>{api.get('/api/checkout/config').then(setConfig).catch(e=>setError(e.message))},[]);
+ useEffect(()=>{api.get('/api/checkout/config').then(c=>{setConfig(c);if(c.channels?.yapeNumber||c.channels?.yapeQr)setMethod('YAPE_MANUAL');else if(c.available)setMethod('YAPE')}).catch(e=>setError(e.message))},[]);
  async function finish(r){setResult(r);await onRefresh?.()}
  async function online(kind){setBusy(true);setError('');try{
   let order,amount=Math.round(Number(course.price)*100);
@@ -48,7 +48,7 @@ export function Checkout({course,user,onClose,onRefresh}){
  {!config&&!error&&<p>Cargando métodos…</p>}
  {config&&<><div className="method-list">
  {config.available&&<><button className={method==='CARD'?'selected':''} onClick={()=>setMethod('CARD')}>💳 Tarjeta · Culqi</button><button className={method==='YAPE'?'selected':''} onClick={()=>setMethod('YAPE')}>Yape · Culqi</button></>}
- {(ch.yapeNumber||ch.yapeQr)&&<button className={method==='YAPE_MANUAL'?'selected':''} onClick={()=>setMethod('YAPE_MANUAL')}>Yape · transferencia</button>}
+ {(ch.yapeNumber||ch.yapeQr)&&<button className={method==='YAPE_MANUAL'?'selected':''} onClick={()=>setMethod('YAPE_MANUAL')}>Pagar con Yape</button>}
  {(ch.plinNumber||ch.plinQr)&&<button className={method==='PLIN'?'selected':''} onClick={()=>setMethod('PLIN')}>Plin · transferencia</button>}
  </div>
  {config.test&&<p>Entorno de pruebas de Culqi. No activa el curso.</p>}
